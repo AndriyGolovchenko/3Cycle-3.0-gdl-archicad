@@ -48,7 +48,7 @@ For a standard installation of Archicad 27, the executable is typically located 
 
 `C:\Program Files\Graphisoft\Archicad 27\LP_XMLConverter.exe`
 
-Other Archicad installations may use a different path. Confirm that the file exists. This example is independent of any particular user's working directory.
+Other Archicad installations may use a different path. **If you use Archicad 28**, replace `Archicad 27` with `Archicad 28` in the example converter paths below. Confirm that the executable exists. This example is independent of any particular user's working directory.
 
 ## 4. Compile HSF → GSM
 
