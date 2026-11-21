@@ -1,6 +1,6 @@
 # 3Cycle 3.0 — GDL Object for Archicad
 
-**Version:** v1.0.0 · **Release:** First Stable Release · **Tested in:** Archicad 27
+**Version:** v1.0.0 · **Release:** First Stable Release · **Tested in:** Archicad 27 and 28
 
 A configurable GDL library object for the [3Cycle 3.0 timber building system](https://3cycle.xyz/en), developed for Graphisoft Archicad.
 
@@ -39,7 +39,7 @@ The **`source/HSF/`** directory contains the complete editable HSF representatio
 
 ## Compatibility
 
-Developed and tested in **Archicad 27**. Compatibility with newer Archicad versions should be checked in the target version.
+Developed and tested in **Archicad 27 and 28**. Compatibility with other Archicad versions has not yet been verified.
 
 ## Author and institutional acknowledgement
 
