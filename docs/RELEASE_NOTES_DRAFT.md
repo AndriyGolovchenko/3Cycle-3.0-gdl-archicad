@@ -19,5 +19,3 @@ Download **`3Cycle 3.0 - v1.0.0.gsm`** from the release **Assets**, then drag it
 Use **Code → Download ZIP** to obtain the HSF source under `source/HSF/`. See `docs/BUILD_FROM_SOURCE.md` for Windows PowerShell instructions.
 
 **Author and developer:** Andriy Golovchenko (AGStudios). Development of the GDL component library was commissioned by the Estonian Academy of Arts (EKA).
-
-**Before publishing:** attach the verified GSM asset and confirm final source/object licensing text with the rights holder.
