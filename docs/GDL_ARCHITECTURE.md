@@ -27,8 +27,6 @@ The object presents five UI pages:
 4. **3D Representation** — edit materials/surfaces and display settings.
 5. **Properties and Description** — inspect object-related properties.
 
-The `Cost (EUR)` field is intentionally hidden in the standard UI and parameter list. Its underlying parameter and calculations remain in the source.
-
 ## Embedded UI assets
 
 `source/HSF/images/` contains:
