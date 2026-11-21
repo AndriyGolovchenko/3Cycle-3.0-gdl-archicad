@@ -9,7 +9,6 @@ First stable public release of **3Cycle 3.0**, a parametric GDL library object f
 - Five dedicated configuration pages for 2D, 3D, and module parameters
 - Self-contained GSM with all 25 interface graphics embedded
 - Editable HSF source and documented conversion to/from GSM
-- Links to https://3cycle.xyz/en
 
 ### Download and install
 
