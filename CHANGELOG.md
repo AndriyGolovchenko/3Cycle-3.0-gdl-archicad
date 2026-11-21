@@ -12,4 +12,4 @@ Initial public stable release of the **3Cycle 3.0 GDL object for Archicad**.
 - `More About Building System` links to https://3cycle.xyz/en.
 - Step-by-step installation and source-conversion documentation.
 
-**Tested with Archicad 27.**
+**Tested with Archicad 27 and 28.**
