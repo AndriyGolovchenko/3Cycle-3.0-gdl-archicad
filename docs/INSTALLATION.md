@@ -6,7 +6,7 @@ This guide is for users who want to place the ready-to-use **`3Cycle 3.0 - v1.0.
 
 1. Open the [Releases page](https://github.com/AndriyGolovchenko/3Cycle-3.0-gdl-archicad/releases).
 2. Open **v1.0.0 — First Stable Release** and download **`3Cycle 3.0 - v1.0.0.gsm`** under **Assets**.
-3. Open your project in **Archicad 27**, then open a **Floor Plan (2D)** window.
+3. Open your project in **Archicad 27 or 28**, then open a **Floor Plan (2D)** window.
 4. In Windows **File Explorer**, locate the downloaded `.gsm` file.
 5. Drag the GSM file onto the Archicad Floor Plan window and place the object.
 6. Select the placed object and open **Object Settings** to adjust its five interface pages.
