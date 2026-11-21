@@ -1,0 +1,72 @@
+﻿! **************************************************************************
+! 	***Master script***
+! **************************************************************************
+
+topSlabHeight = 0.012
+lowSlabHeight = 0.022
+columnCrossSection = 0.160
+columnExtensionHeight = 0.014
+topBeamHeight = 0.200
+lowBeamHeight = 0.350
+topBeamWidth = 0.160
+topJoistHeight = 0.120
+lowJoistHeight = 0.195
+joistWidth = 0.045
+addlowSlabHeight = 0.025
+addlowJoistHeight = 0.095
+
+metalCoreSize = 0.08
+metalPlateH = 0.035
+
+! ! **************************************************************************
+! ! TOP JOIST STEP COUNT (strictly 400mm)
+
+
+! ! **************************************************************************
+! ! LOW JOIST STEP COUNT (strictly 400mm)
+
+
+! **************************************************************************
+! TOP JOIST STEP COUNT (equal count)
+topjoistStep      = 0.40        ! 400 мм
+topjoistClearEdge = columnCrossSection
+
+topUsableLength = moduleLength - 2 * topjoistClearEdge-joistWidth
+
+topjoistCount = INT ( topUsableLength / topjoistStep ) + 1
+
+IF topjoistCount > 1 THEN
+    topRealStep = topUsableLength / (topjoistCount - 1)
+ELSE
+    topRealStep = topUsableLength
+ENDIF
+
+
+! **************************************************************************
+! LOW JOIST STEP COUNT (equal count)
+lowjoistStep      = 0.60        ! 600 мм
+lowjoistClearEdge = columnCrossSection
+
+lowUsableLength = moduleLength - 2 * lowjoistClearEdge-joistWidth
+
+lowjoistCount = INT ( lowUsableLength / lowjoistStep ) + 1
+
+IF lowjoistCount > 1 THEN
+    lowRealStep = lowUsableLength / (lowjoistCount - 1)
+ELSE
+    lowRealStep = lowUsableLength
+ENDIF
+
+! ! --- metal leg parameters ---
+
+
+
+! const values for parameter: iOverrideStructureCutFill
+OVERRIDE_NONE		= 0
+OVERRIDE_FOREGROUND	= 1
+OVERRIDE_BACKGROUND	= 2
+OVERRIDE_BOTH		= 3
+
+! **************************************************************************
+! 	***End of Master script***
+! **************************************************************************

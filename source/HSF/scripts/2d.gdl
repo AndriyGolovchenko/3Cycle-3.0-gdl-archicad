@@ -1,0 +1,158 @@
+﻿! **************************************************************************
+!  *** 2D SCRIPT ***
+! **************************************************************************
+
+! --- edges of the bounding box ---
+hotspot2 -offsetOffModule, -offsetOffModule
+hotspot2 -offsetOffModule, moduleLength + offsetOffModule
+hotspot2 A + offsetOffModule, moduleLength + offsetOffModule
+hotspot2 A + offsetOffModule, -offsetOffModule
+
+! --- middle ---
+hotspot2 A/2, -offsetOffModule
+hotspot2 A/2, moduleLength + offsetOffModule
+hotspot2 -offsetOffModule, moduleLength/2
+hotspot2 A + offsetOffModule, moduleLength/2
+
+! --- center ---
+hotspot2 A/2, moduleLength/2
+
+IF show2DColumns THEN
+    GOSUB "column_hotspots"
+ENDIF
+
+IF show2DColumns AND moduleLength >= 8.99 THEN
+    GOSUB "column_hotspots_extra"
+ENDIF
+
+
+
+IF show2DBoundingBox THEN
+    GOSUB "2D_BOUNDING_BOX"
+ENDIF
+
+IF show2DColumns THEN
+    gosub "2D_COLUMNS"
+ENDIF
+
+IF show2DColumns AND moduleLength >= 8.99 THEN
+    gosub "2D_COLUMNS_EXTRA"
+ENDIF
+
+END
+
+! ==========================================================================
+"2D_COLUMNS":
+
+PEN col2D_pen
+LINE_TYPE col2D_linetype
+FILL col2D_fillType
+
+FOR j = 1 TO 2
+    FOR i = 1 TO 2
+
+        POLY2_B 4, 7, col2D_fillPen, col2D_fillBgPen, 
+            0, 0, 1,
+            columnCrossSection, 0, 1,
+            columnCrossSection, columnCrossSection, 1,
+            0, columnCrossSection, 1
+
+        ADD2 A, 0
+        MUL2 -1, 1
+    NEXT i
+
+    ADD2 0, moduleLength
+    MUL2 1, -1
+NEXT j
+
+RETURN
+
+! ==========================================================================
+"2D_BOUNDING_BOX":
+
+PEN bbox2D_pen
+LINE_TYPE bbox2D_linetype
+FILL bbox2D_fillType
+
+IF show2DBoundingBoxContour THEN
+    bboxMask = 7     ! contour + fill + background
+ELSE
+    bboxMask = 6     ! fill + background ONLY (no contour)
+ENDIF
+
+POLY2_B 4, bboxMask, bbox2D_fillPen, bbox2D_fillBgPen,
+    -offsetOffModule, -offsetOffModule, 1,
+    A + offsetOffModule, -offsetOffModule, 1,
+    A + offsetOffModule, moduleLength + offsetOffModule, 1,
+    -offsetOffModule, moduleLength + offsetOffModule, 1
+
+RETURN
+
+! ==========================================================================
+"2D_COLUMNS_EXTRA":
+
+PEN col2D_pen
+LINE_TYPE col2D_linetype
+FILL col2D_fillType
+
+FOR i = 1 TO 2
+        POLY2_B 4, 7, col2D_fillPen, col2D_fillBgPen, 
+            0, moduleLength / 2 - columnCrossSection / 2, 1,
+            columnCrossSection, moduleLength / 2 - columnCrossSection / 2, 1,
+            columnCrossSection, moduleLength / 2 + columnCrossSection / 2, 1,
+            0, moduleLength / 2 + columnCrossSection / 2, 1
+
+        ADD2 A, 0
+        MUL2 -1, 1
+    NEXT i
+
+
+RETURN
+
+! ==========================================================================
+! --- column corner hotspots (excluding only (0,0)) ---
+"column_hotspots":
+
+! bottom-left column (skip 0,0)
+hotspot2 columnCrossSection, 0
+hotspot2 columnCrossSection, columnCrossSection
+hotspot2 0, columnCrossSection
+
+! bottom-right column
+hotspot2 A - columnCrossSection, 0
+hotspot2 A, columnCrossSection
+hotspot2 A - columnCrossSection, columnCrossSection
+
+! top-left column
+hotspot2 0, moduleLength - columnCrossSection
+hotspot2 columnCrossSection, moduleLength - columnCrossSection
+hotspot2 columnCrossSection, moduleLength
+
+! top-right column
+hotspot2 A - columnCrossSection, moduleLength - columnCrossSection
+hotspot2 A, moduleLength - columnCrossSection
+hotspot2 A - columnCrossSection, moduleLength
+
+return
+
+! ==========================================================================
+! --- column corner hotspots EXTRA ---
+"column_hotspots_extra":
+
+! center-left column
+hotspot2 0, moduleLength / 2 - columnCrossSection / 2
+hotspot2 columnCrossSection, moduleLength / 2 - columnCrossSection / 2
+hotspot2 columnCrossSection, moduleLength / 2 + columnCrossSection / 2
+hotspot2 0, moduleLength / 2 + columnCrossSection / 2
+
+! center-right column
+hotspot2 A, moduleLength / 2 - columnCrossSection / 2
+hotspot2 A - columnCrossSection, moduleLength / 2 - columnCrossSection / 2
+hotspot2 A - columnCrossSection, moduleLength / 2 + columnCrossSection / 2
+hotspot2 A, moduleLength / 2 + columnCrossSection / 2
+
+return
+
+! **************************************************************************
+! 	***End of 2D script***
+! **************************************************************************

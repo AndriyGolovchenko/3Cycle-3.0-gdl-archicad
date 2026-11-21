@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LibpartData Owner="1196638531" Signature="1196644685" Version="45">
+	<Identification>
+		<MainGUID>9E5D030B-DA5E-484E-9AB0-2A994692AA83</MainGUID>
+		<IsPlaceable>true</IsPlaceable>
+		<IsArchivable>false</IsArchivable>
+		<MigrationValue>Normal</MigrationValue>
+		<IsTemplate>false</IsTemplate>
+	</Identification>
+	<Ancestry SectVersion="1" SectionFlags="0" SubIdent="0"/>
+	<CalledMacros SectVersion="2" SectionFlags="0" SubIdent="0"/>
+	<Script_3D SectVersion="20" SectionFlags="0" SubIdent="0"/>
+	<Script_2D SectVersion="20" SectionFlags="0" SubIdent="0"/>
+	<Script_1D SectVersion="20" SectionFlags="0" SubIdent="0"/>
+	<Script_UI SectVersion="20" SectionFlags="0" SubIdent="0"/>
+	<Script_VL SectVersion="20" SectionFlags="0" SubIdent="0"/>
+	<ParamSection SectVersion="27" SectionFlags="0" SubIdent="0"/>
+	<Copyright SectVersion="1" SectionFlags="0" SubIdent="0"/>
+	<Keywords SectVersion="1" SectionFlags="0" SubIdent="0"/>
+	<Comment SectVersion="20" SectionFlags="0" SubIdent="0"/>
+	<Picture MIME="image/png" Name="Picture_0.png" SectVersion="19" SectionFlags="0" SubIdent="0"/>
+	<GDLPict MIME="image/png" Name="UI_M3_180.png" SectVersion="19" SectionFlags="0" SubIdent="1"/>
+	<GDLPict MIME="image/png" Name="UI_M4_5_180.png" SectVersion="19" SectionFlags="0" SubIdent="2"/>
+	<GDLPict MIME="image/png" Name="UI_M6_180.png" SectVersion="19" SectionFlags="0" SubIdent="3"/>
+	<GDLPict MIME="image/png" Name="UI_M7_5_180.png" SectVersion="19" SectionFlags="0" SubIdent="4"/>
+	<GDLPict MIME="image/png" Name="UI_M9_180.png" SectVersion="19" SectionFlags="0" SubIdent="5"/>
+	<GDLPict MIME="image/png" Name="UI_M10_5_180.png" SectVersion="19" SectionFlags="0" SubIdent="6"/>
+	<GDLPict MIME="image/png" Name="UI_M12_180.png" SectVersion="19" SectionFlags="0" SubIdent="7"/>
+	<GDLPict MIME="image/png" Name="UI_p2_nonfull_250x140.png" SectVersion="19" SectionFlags="0" SubIdent="8"/>
+	<GDLPict MIME="image/png" Name="UI_p2_full_250x140.png" SectVersion="19" SectionFlags="0" SubIdent="9"/>
+	<GDLPict MIME="image/png" Name="UI_p2_semifull_250x140.png" SectVersion="19" SectionFlags="0" SubIdent="10"/>
+	<GDLPict MIME="image/svg" Name="Lucide_11_Tab_Module_Type.svg" SectVersion="19" SectionFlags="1" SubIdent="11"/>
+	<GDLPict MIME="image/svg" Name="Lucide_12_Tab_Module_Settings.svg" SectVersion="19" SectionFlags="1" SubIdent="12"/>
+	<GDLPict MIME="image/svg" Name="Lucide_13_Tab_2D_Representation.svg" SectVersion="19" SectionFlags="1" SubIdent="13"/>
+	<GDLPict MIME="image/svg" Name="Lucide_14_Tab_3D_Representation.svg" SectVersion="19" SectionFlags="1" SubIdent="14"/>
+	<GDLPict MIME="image/svg" Name="Lucide_15_Tab_Properties_and_Description.svg" SectVersion="19" SectionFlags="1" SubIdent="15"/>
+	<GDLPict MIME="image/svg" Name="Lucide_16_2D_visibility_detail.svg" SectVersion="19" SectionFlags="1" SubIdent="16"/>
+	<GDLPict MIME="image/svg" Name="Lucide_17_Contour_pen.svg" SectVersion="19" SectionFlags="1" SubIdent="17"/>
+	<GDLPict MIME="image/svg" Name="Lucide_18_Contour_line_type.svg" SectVersion="19" SectionFlags="1" SubIdent="18"/>
+	<GDLPict MIME="image/svg" Name="Lucide_19_Fill_type_hatch_pattern.svg" SectVersion="19" SectionFlags="1" SubIdent="19"/>
+	<GDLPict MIME="image/svg" Name="Lucide_20_Fill_foreground_pen.svg" SectVersion="19" SectionFlags="1" SubIdent="20"/>
+	<GDLPict MIME="image/svg" Name="Lucide_21_Fill_background_pen.svg" SectVersion="19" SectionFlags="1" SubIdent="21"/>
+	<GDLPict MIME="image/svg" Name="Lucide_22_Building_material.svg" SectVersion="19" SectionFlags="1" SubIdent="22"/>
+	<GDLPict MIME="image/svg" Name="Lucide_23_Surface_override.svg" SectVersion="19" SectionFlags="1" SubIdent="23"/>
+	<GDLPict MIME="image/svg" Name="Lucide_24_Surface.svg" SectVersion="19" SectionFlags="1" SubIdent="24"/>
+	<GDLPict MIME="image/svg" Name="Lucide_25_Override_cut_fill_pens.svg" SectVersion="19" SectionFlags="1" SubIdent="25"/>
+</LibpartData>

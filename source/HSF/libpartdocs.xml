@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<libpartdocs>
+	<Copyright>
+		<Author>© Andriy Golovchenko Studios (AGS)</Author>
+		<License>
+			<Type>CC BY</Type>
+			<Version>4.0</Version>
+		</License>
+	</Copyright>
+	<Keywords SectVersion="1" SectionFlags="0" SubIdent="0">
+		<![CDATA[M6, M3, M4.5, M7.5, M9, M10.5, M12, 3cycle, module, modular]]>
+	</Keywords>
+	<CommentSection>
+		<![CDATA[Created by: Andriy Golovchenko
+Date Created: Dec 2025
+
+https://www.agstudios.archi/
+office@agstudios.archi]]>
+	</CommentSection>
+
+</libpartdocs>

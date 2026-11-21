@@ -1,0 +1,466 @@
+﻿! Embedded GDL UI picture index map (libpartdata.xml -> GDLPict SubIdent)
+! The following numeric references are built into this GSM; no external picture files are required.
+!  1 = UI_M3_180
+!  2 = UI_M4_5_180
+!  3 = UI_M6_180
+!  4 = UI_M7_5_180
+!  5 = UI_M9_180
+!  6 = UI_M10_5_180
+!  7 = UI_M12_180
+!  8 = UI_p2_nonfull_250х140
+!  9 = UI_p2_full_250х140
+! 10 = UI_p2_semifull_250х140
+! 11 = uiTab_Style_hl(1)
+! 12 = uiTab_Dimension_hl(1)
+! 13 = uiTab_2DRepr_hl(1)
+! 14 = uiTab_3DRepr_hl(1)
+! 15 = uiTab_Descriptions_hl(1)
+! 16 = ui_list_detailLevel2D_hl(1)
+! 17 = ui_list_contourPen_hl(1)
+! 18 = ui_list_contLineType_hl(1)
+! 19 = ui_list_fillType_hl(1)
+! 20 = ui_list_fillPen_hl(1)
+! 21 = ui_list_fillBgPen_hl(1)
+! 22 = ui_list_BuildingMaterial_hl(1)
+! 23 = ui_list_SurfaceOverride_hl(1)
+! 24 = ui_list_surface_hl(1)
+! 25 = ui_list_OverrideCutFillPens_hl(1)
+
+! **************************************************************************
+! 	***Interface script***
+! **************************************************************************
+
+	UI_DIALOG "3Cycle 3.0"
+	UI_CURRENT_PAGE gs_ui_current_page
+
+	GOSUB "Global sizes"
+	GOSUB "Page: Module Type"
+	GOSUB "Page: Module Settings"
+	GOSUB "Page: 2D Representation and Sections"
+	GOSUB "Page: 3D Representation"
+	GOSUB "Page: Properties and Description"
+
+END
+
+! **************************************************************************
+"Global sizes":
+
+	uiXmax = 480
+	uiYmax = 266 
+	uiXmid = 240 
+	uiOutH1 = 18 
+	uiInH1 = 19
+	uiCR = 5
+	uiCTR = 3
+
+RETURN
+
+
+! **************************************************************************
+"Page: Module Type":
+
+UI_PAGE 1, -1, "Module Type", 11
+
+	uiY = 0
+	uiX1 = 10
+	uiX2 = 100
+	uiInW1 = 222
+
+! -------------------------------------------------
+! Image selection based on moduleLength
+! -------------------------------------------------
+
+imgName = 1
+moduleText = "3 × 3 METERS"
+
+IF abs(moduleLength - 2.99) < 0.01 THEN
+    imgName = 1
+    moduleText = "3 × 3 METERS"
+ENDIF
+
+IF abs(moduleLength - 4.49) < 0.01 THEN
+    imgName = 2
+    moduleText = "3 × 4.5 METERS"
+ENDIF
+
+IF abs(moduleLength - 5.99) < 0.01 THEN
+    imgName = 3
+    moduleText = "3 × 6 METERS"
+ENDIF
+
+IF abs(moduleLength - 7.49) < 0.01 THEN
+    imgName = 4
+    moduleText = "3 × 7.5 METERS"
+ENDIF
+
+IF abs(moduleLength - 8.99) < 0.01 THEN
+    imgName = 5
+    moduleText = "3 × 9 METERS"
+ENDIF
+
+IF abs(moduleLength - 10.49) < 0.01 THEN
+    imgName = 6
+    moduleText = "3 × 10.5 METERS"
+ENDIF
+
+IF abs(moduleLength - 11.99) < 0.01 THEN
+    imgName = 7
+    moduleText = "3 × 12 METERS"
+ENDIF
+
+
+! -------------------------------------------------
+! Centered image
+! -------------------------------------------------
+
+imgW = 200
+imgH = 170
+
+imgX = (uiXmax - imgW) / 2
+imgY = 20 
+
+UI_PICT imgName, imgX, imgY, imgW, imgH, 1
+
+! -------------------------------------------------
+! moduleLength input (bottom center)
+! -------------------------------------------------
+
+infieldY = imgY + imgH + 8
+infieldX = (uiXmax - uiInW1) / 2
+
+UI_INFIELD "moduleLength", infieldX, infieldY, uiInW1, uiInH1
+
+text1 = moduleText
+textW = 100
+textH = 14
+
+textX = (uiXmax - textW) / 2
+textY = infieldY + uiInH1 + 4
+
+ui_style 0, 1
+UI_OUTFIELD text1, textX, 0, textW, textH
+
+! -------------------------------------------------
+! Links (buttons) – with larger spacing
+! -------------------------------------------------
+
+btnW = uiXmax - 40
+btnX = 20
+
+btn1Y = textY + 5
+btn2Y = btn1Y + uiOutH1 + 2   ! ⬅ збільшений відступ
+
+ui_button UI_LINK, "Object Created By: AGS", btnX, btn1Y, btnW, uiOutH1, 1, "https://www.agstudios.archi/"
+ui_button UI_LINK, "More About Building System", btnX, btn2Y, btnW, uiOutH1, 1, "https://3cycle.xyz/en"
+
+RETURN
+
+
+! **************************************************************************
+"Page: Module Settings":
+
+ui_style 0, 0
+UI_PAGE 2, -1, "Module Settings", 12
+
+! layout constants
+imgW = 140
+imgH = 250
+
+gapH = 10            ! horizontal gap around image
+textH = 14           ! text height for outfields
+chkH  = 18           ! checkbox/button height
+inW   = 80           ! width for numeric infields
+lblW  = 120          ! width for left labels
+rightLblW = 140      ! width for right labels
+rightInW  = 80       ! width for right numeric fields
+
+! image position (centered)
+imgX = (uiXmax - imgW) / 2
+imgY = 0
+imgBottomY = imgY + imgH
+
+! -------------------------------------------------
+! Image selection by three boolean parameters
+! logic:
+!  - all three true  -> full image
+!  - finish + optLow true, metal false -> semifull
+!  - otherwise -> nonfull
+! -------------------------------------------------
+imgName = 8
+
+IF showOptLowPart AND showMetalLegs THEN
+    imgName = 9
+ENDIF
+
+IF showOptLowPart and NOT(showMetalLegs) THEN
+    imgName = 10
+ENDIF
+
+UI_PICT imgName, imgX, imgY, imgW, imgH, 1
+
+! -------------------------------------------------
+! LEFT SIDE labels + booleans (to the left of image)
+! positions are defined from the bottom of the image:
+!  - Floor Finish (18 px from bottom)
+!  - Bottom of the module (8 px from bottom)
+!  - Metal Legs (0 px from bottom)
+! -------------------------------------------------
+leftLabelX = 15
+leftFieldX = leftLabelX + lblW + 6   ! checkbox placed just right of label
+
+! Floor Finish  (bottom at imgBottomY - 18)
+y_floor_finish = imgBottomY - 60 - textH
+UI_OUTFIELD "Floor Finish", leftLabelX, y_floor_finish, lblW, textH
+UI_infield "showFinish", leftFieldX, y_floor_finish, chkH, chkH
+
+! Bottom of the module (bottom at imgBottomY - 8)
+y_bottom_module = imgBottomY - 8 - textH
+UI_OUTFIELD "Bottom of the module", leftLabelX, y_floor_finish+textH*1.5, lblW, textH
+UI_infield "showOptLowPart", leftFieldX, y_floor_finish+textH*1.5, chkH, chkH
+
+! Metal Legs (bottom at imgBottomY - 0)
+y_metal_legs = imgBottomY - 15 - textH
+if showOptLowPart then
+	UI_OUTFIELD "Metal Legs", leftLabelX, y_metal_legs, lblW, textH
+	UI_infield "showMetalLegs", leftFieldX, y_metal_legs, chkH, chkH
+endif
+! -------------------------------------------------
+! RIGHT SIDE labels + numeric infields (to the right of image)
+! positions:
+!  - Net Height  (bottom at imgBottomY - 60)
+!  - Floor Finish Height (bottom at imgBottomY - 18)
+!  - Metal Legs Height (bottom at imgBottomY - 0)   (visible only if showMetalLegs)
+! -------------------------------------------------
+rightLabelX = imgX + imgW + gapH
+rightInX    = rightLabelX + rightLblW + 6
+
+! Net Height (bottom at imgBottomY - 60)
+y_net = imgBottomY - 140 - textH
+UI_OUTFIELD "Net Height", rightLabelX, y_net, rightLblW, textH
+UI_INFIELD "netHeight1", rightLabelX, y_net+textH*1.5, rightInW, textH
+
+! Floor Finish Height (bottom at imgBottomY - 18)
+y_finish_h = imgBottomY - 60 - textH
+UI_OUTFIELD "Floor Finish Height", rightLabelX, y_finish_h, rightLblW, textH
+UI_INFIELD "finishHeight", rightLabelX, y_finish_h+textH*1.5, rightInW, textH
+
+! Metal Legs Height (bottom at imgBottomY - 0)  — show only when showMetalLegs = 1
+y_metal_h = imgBottomY - 15 - textH
+IF showMetalLegs THEN
+    UI_OUTFIELD "Metal Legs Height", rightLabelX, y_metal_h, rightLblW, textH
+    UI_INFIELD "overallMetalLegHeight", rightLabelX, y_metal_h+textH*1.5, rightInW, textH
+ENDIF
+
+ui_style 0, 1
+UI_OUTFIELD "CONFIGURATION", uiX1, uiCTR
+ui_style 0, 0
+
+RETURN
+
+
+! **************************************************************************
+"Page: 2D Representation and Sections":
+
+	UI_PAGE 3,  -1, "2D Representation", 13
+
+	mod_listID = 2
+	modID = 1 
+
+	UI_LISTFIELD mod_listID, 0, 0, 444, uiYmax, 1
+
+	UI_LISTITEM modID, mod_listID, "", 0, "", "2D Visibility" : modID=modID+1	
+		UI_LISTITEM modID, mod_listID, "show2DColumns", 1, 16 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "show2DBoundingBoxContour", 1, 16 : modID=modID+1
+
+	UI_LISTITEM modID, mod_listID, "", 0, "", "2D Columns style" : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "col2D_pen", 1, 17 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "col2D_linetype", 1, 18 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "col2D_fillType", 1, 19 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "col2D_fillPen", 1, 20 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "col2D_fillBgPen", 1, 21 : modID=modID+1
+
+	UI_LISTITEM modID, mod_listID, "", 0, "", "2D Boundary style" : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "bbox2D_pen", 1, 17 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "bbox2D_linetype", 1, 18 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "bbox2D_fillType", 1, 19 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "bbox2D_fillPen", 1, 20 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "bbox2D_fillBgPen", 1, 21 : modID=modID+1
+
+RETURN
+
+! **************************************************************************
+"Page: 3D Representation":
+
+	UI_PAGE 4,  -1, "3D Representation and Sections", 14
+
+	mod_listID = 3
+	modID = 1 
+
+	UI_LISTFIELD mod_listID, 0, 0, 444, uiYmax, 1
+	
+	! Section cut lines
+	UI_LISTITEM modID, mod_listID, "", 0, "", "Section cut lines" : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "uncut_pen", 1, 17 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "cut_pen", 1, 17 : modID=modID+1
+
+	! SLABS
+	UI_LISTITEM modID, mod_listID, "", 0, "", "SLABS - Material and Surfaces, CUT FILLS" : modID=modID+1	
+		UI_LISTITEM modID, mod_listID, "slabs_bmat", 1, 22 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "slabs_surface_override", 1, 23 : modID=modID+1
+		IF slabs_surface_override THEN
+			UI_LISTITEM modID, mod_listID, "slabs_surface", 1, 24 : modID=modID+1
+		ENDIF
+		UI_LISTITEM modID, mod_listID, "iOverrideStructureCutFill", 1, 25 : modID=modID+1
+		
+		if iOverrideStructureCutFill = OVERRIDE_FOREGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg", 1, 20 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill = OVERRIDE_BACKGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillBg", 1, 21 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill = OVERRIDE_BOTH then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg", 1, 20 : modID=modID+1
+			UI_LISTITEM modID, mod_listID, "penCutFillBg", 1, 21 : modID=modID+1
+		endif
+
+	! COLUMNS
+	UI_LISTITEM modID, mod_listID, "", 0, "", "COLUMNS - Material and Surfaces, CUT FILLS" : modID=modID+1	
+		UI_LISTITEM modID, mod_listID, "column_bmat", 1, 22 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "column_bmat_override", 1, 23 : modID=modID+1
+		IF column_bmat_override THEN
+			UI_LISTITEM modID, mod_listID, "column_surface", 1, 24 : modID=modID+1
+		ENDIF
+		UI_LISTITEM modID, mod_listID, "iOverrideStructureCutFill2", 1, 25 : modID=modID+1
+		
+		if iOverrideStructureCutFill2 = OVERRIDE_FOREGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg2", 1, 20 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill2 = OVERRIDE_BACKGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillBg2", 1, 21 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill2 = OVERRIDE_BOTH then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg2", 1, 20 : modID=modID+1
+			UI_LISTITEM modID, mod_listID, "penCutFillBg2", 1, 21 : modID=modID+1
+		endif
+
+	! BEAMS
+	UI_LISTITEM modID, mod_listID, "", 0, "", "BEAMS - Material and Surfaces, CUT FILLS" : modID=modID+1	
+		UI_LISTITEM modID, mod_listID, "beams_bmat", 1, 22 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "beams_bmat_override", 1, 23 : modID=modID+1
+		IF beams_bmat_override THEN
+			UI_LISTITEM modID, mod_listID, "beams_surface", 1, 24 : modID=modID+1
+		ENDIF
+		UI_LISTITEM modID, mod_listID, "iOverrideStructureCutFill3", 1, 25 : modID=modID+1
+		
+		if iOverrideStructureCutFill3 = OVERRIDE_FOREGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg3", 1, 20 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill3 = OVERRIDE_BACKGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillBg3", 1, 21 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill3 = OVERRIDE_BOTH then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg3", 1, 20 : modID=modID+1
+			UI_LISTITEM modID, mod_listID, "penCutFillBg3", 1, 21 : modID=modID+1
+		endif
+
+	! JOISTS
+	UI_LISTITEM modID, mod_listID, "", 0, "", "JOISTS - Material and Surfaces, CUT FILLS" : modID=modID+1	
+		UI_LISTITEM modID, mod_listID, "joists_bmat", 1, 22 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "joists_bmat_override", 1, 23 : modID=modID+1
+		IF joists_bmat_override THEN
+			UI_LISTITEM modID, mod_listID, "joists_surface", 1, 24 : modID=modID+1
+		ENDIF
+		UI_LISTITEM modID, mod_listID, "iOverrideStructureCutFill4", 1, 25 : modID=modID+1
+		
+		if iOverrideStructureCutFill4 = OVERRIDE_FOREGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg4", 1, 20 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill4 = OVERRIDE_BACKGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillBg4", 1, 21 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill4 = OVERRIDE_BOTH then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg4", 1, 20 : modID=modID+1
+			UI_LISTITEM modID, mod_listID, "penCutFillBg4", 1, 21 : modID=modID+1
+		endif
+
+	! FINISH
+	UI_LISTITEM modID, mod_listID, "", 0, "", "FINISH - Material and Surfaces, CUT FILLS" : modID=modID+1	
+		UI_LISTITEM modID, mod_listID, "finish_bmat", 1, 22 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "finish_override", 1, 23 : modID=modID+1
+		IF finish_override THEN
+			UI_LISTITEM modID, mod_listID, "finish_surface", 1, 24 : modID=modID+1
+		ENDIF
+		UI_LISTITEM modID, mod_listID, "iOverrideStructureCutFill5", 1, 25 : modID=modID+1
+		
+		if iOverrideStructureCutFill5 = OVERRIDE_FOREGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg5", 1, 20 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill5 = OVERRIDE_BACKGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillBg5", 1, 21 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill5 = OVERRIDE_BOTH then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg5", 1, 20 : modID=modID+1
+			UI_LISTITEM modID, mod_listID, "penCutFillBg5", 1, 21 : modID=modID+1
+		endif
+
+	! LEGS
+	UI_LISTITEM modID, mod_listID, "", 0, "", "LEGS - Material and Surfaces, CUT FILLS" : modID=modID+1	
+		UI_LISTITEM modID, mod_listID, "metal_leg_bmat", 1, 22 : modID=modID+1
+		UI_LISTITEM modID, mod_listID, "metal_leg_bmat_override", 1, 23 : modID=modID+1
+		IF metal_leg_bmat_override THEN
+			UI_LISTITEM modID, mod_listID, "metal_leg_surface", 1, 24 : modID=modID+1
+		ENDIF
+		UI_LISTITEM modID, mod_listID, "iOverrideStructureCutFill6", 1, 25 : modID=modID+1
+		
+		if iOverrideStructureCutFill6 = OVERRIDE_FOREGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg6", 1, 20 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill6 = OVERRIDE_BACKGROUND then
+			UI_LISTITEM modID, mod_listID, "penCutFillBg6", 1, 21 : modID=modID+1
+		endif
+
+		if iOverrideStructureCutFill6 = OVERRIDE_BOTH then
+			UI_LISTITEM modID, mod_listID, "penCutFillFg6", 1, 20 : modID=modID+1
+			UI_LISTITEM modID, mod_listID, "penCutFillBg6", 1, 21 : modID=modID+1
+		endif
+
+RETURN
+
+! **************************************************************************
+"Page: Properties and Description":
+
+	UI_PAGE 5,  -1, "Properties and Description", 15
+
+	mod_listID = 1
+	modID = 1 
+
+	UI_LISTFIELD mod_listID, 0, 0, 444, uiYmax, 1
+	! Cost (EUR): retained but intentionally hidden from the custom UI.
+	! Set _showCostInUI to 1 to restore the field.
+	_showCostInUI = 0
+	IF _showCostInUI THEN
+		UI_LISTITEM modID, mod_listID, "gs_list_cost" : modID=modID+1
+	ENDIF
+	UI_LISTITEM modID, mod_listID, "FM_ObjectWeight" : modID=modID+1
+	UI_LISTITEM modID, mod_listID, "FM_SerialNumber" : modID=modID+1
+	UI_LISTITEM modID, mod_listID, "gs_list_manufacturer" : modID=modID+1
+	UI_LISTITEM modID, mod_listID, "FM_ProductionYear" : modID=modID+1
+	UI_LISTITEM modID, mod_listID, "" : modID=modID+1	
+	UI_LISTITEM modID, mod_listID, "gs_list_note" : modID=modID+1
+
+RETURN
+
+! **************************************************************************
+! 	***END of the Interface script***
+! **************************************************************************

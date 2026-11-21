@@ -1,0 +1,628 @@
+﻿! **************************************************************************
+! 	***3D script***
+! **************************************************************************
+
+! 0 level hotspots
+	hotspot -offsetOffModule, -offsetOffModule, 0
+	hotspot -offsetOffModule, moduleLength+offsetOffModule, 0
+	hotspot A+offsetOffModule, moduleLength+offsetOffModule, 0
+	hotspot A+offsetOffModule, -offsetOffModule, 0	
+
+! net height hotspots
+	hotspot -offsetOffModule, -offsetOffModule, netHeight1
+	hotspot -offsetOffModule, moduleLength+offsetOffModule, netHeight1
+	hotspot A+offsetOffModule, moduleLength+offsetOffModule, netHeight1
+	hotspot A+offsetOffModule, -offsetOffModule, netHeight1
+
+! top column level hotspots
+	hotspot -offsetOffModule, -offsetOffModule, netHeight1+topBeamHeight+topSlabHeight+columnExtensionHeight
+	hotspot -offsetOffModule, moduleLength+offsetOffModule, netHeight1+topBeamHeight+topSlabHeight+columnExtensionHeight
+	hotspot A+offsetOffModule, moduleLength+offsetOffModule, netHeight1+topBeamHeight+topSlabHeight+columnExtensionHeight
+	hotspot A+offsetOffModule, -offsetOffModule, netHeight1+topBeamHeight+topSlabHeight+columnExtensionHeight	
+
+! low column level hotspots
+	hotspot -offsetOffModule, -offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight
+	hotspot -offsetOffModule, moduleLength+offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight
+	hotspot A+offsetOffModule, moduleLength+offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight
+	hotspot A+offsetOffModule, -offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight
+
+! leg level hotspots
+	IF showMetalLegs THEN 
+		hotspot -offsetOffModule, -offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight-overallMetalLegHeight
+		hotspot -offsetOffModule, moduleLength+offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight-overallMetalLegHeight
+		hotspot A+offsetOffModule, moduleLength+offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight-overallMetalLegHeight
+		hotspot A+offsetOffModule, -offsetOffModule, -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight-overallMetalLegHeight
+	endif
+	
+	pen uncut_pen
+	sect_attrs{2} cut_pen
+
+	gosub "FLAT_TOP_SLAB"
+
+IF moduleLength < 8.99 THEN
+    gosub "FLAT_FLOOR_SLAB"
+ENDIF
+
+IF moduleLength >= 8.99 THEN
+    gosub "FLAT_FLOOR_SLAB_EXTRA"
+ENDIF
+
+	gosub "COLUMN"
+	gosub "TOP_BEAM_LONG"
+	gosub "TOP_BEAM_SHORT"
+	gosub "LOW_BEAM_LONG"
+	gosub "LOW_BEAM_SHORT"
+	gosub "CEILING_JOISTS"
+	gosub "FLOOR_JOISTS"
+IF showOptLowPart THEN
+    gosub "FLAT_FLOOR_SLAB_OPTIONAL"
+    gosub "OPTIONAL_FLOOR_JOISTS"
+	ENDIF
+
+IF showMetalLegs AND showOptLowPart THEN
+    gosub "METAL_LEGS"
+	ENDIF
+
+
+IF showFinish AND moduleLength < 8.99 THEN
+    gosub "FINISH"
+ENDIF
+
+IF showFinish AND moduleLength >= 8.99 THEN
+    gosub "FINISH_EXTRA"
+ENDIF
+
+IF moduleLength >= 8.99 THEN
+    gosub "EXTRA_COLUMNS_LOW_BEAM"
+ENDIF
+
+IF showMetalLegs AND showOptLowPart AND moduleLength >= 8.99 THEN
+    gosub "EXTRA_METAL_LEGS"
+ENDIF
+
+end
+
+! **************************************************************************
+"FLAT_TOP_SLAB":
+
+	building_material slabs_bmat, penCutFillFg, penCutFillBg, iOverrideStructureCutFill
+	if slabs_surface_override then material slabs_surface
+
+ADDZ netHeight1+topBeamHeight
+prism_ 13, topSlabHeight,
+		0, moduleLength-columnCrossSection, 15,
+		0, columnCrossSection, 15,
+		columnCrossSection, columnCrossSection, 15,
+		columnCrossSection, 0, 15,
+		A-columnCrossSection, 0, 15,
+		A-columnCrossSection, columnCrossSection, 15,
+		A, columnCrossSection, 15,
+		A, moduleLength-columnCrossSection, 15,
+		A-columnCrossSection, moduleLength-columnCrossSection, 15,
+		A-columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength-columnCrossSection, 15,
+		0, moduleLength-columnCrossSection, 15
+
+		DEL 1
+
+
+
+Return
+
+! **************************************************************************
+"FLAT_FLOOR_SLAB":
+
+	building_material slabs_bmat, penCutFillFg, penCutFillBg, iOverrideStructureCutFill
+	if slabs_surface_override then material slabs_surface
+
+ADDZ -lowSlabHeight-finishHeight
+prism_ 13, lowSlabHeight,
+		0, moduleLength-columnCrossSection, 15,
+		0, columnCrossSection, 15,
+		columnCrossSection, columnCrossSection, 15,
+		columnCrossSection, 0, 15,
+		A-columnCrossSection, 0, 15,
+		A-columnCrossSection, columnCrossSection, 15,
+		A, columnCrossSection, 15,
+		A, moduleLength-columnCrossSection, 15,
+		A-columnCrossSection, moduleLength-columnCrossSection, 15,
+		A-columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength-columnCrossSection, 15,
+		0, moduleLength-columnCrossSection, 15
+
+		DEL 1
+
+Return
+
+! **************************************************************************
+"COLUMN":
+
+	building_material column_bmat, penCutFillFg2, penCutFillBg2, iOverrideStructureCutFill2
+	if column_bmat_override then material column_surface
+
+FOR j = 1 to 2
+	FOR i = 1 to 2
+		ADDZ -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight
+		prism_ 4, finishHeight+lowSlabHeight+lowBeamHeight+addlowSlabHeight+netHeight1+topBeamHeight+topSlabHeight+columnExtensionHeight,
+			0, 0, 15,
+			0, columnCrossSection, 15,
+			columnCrossSection, columnCrossSection, 15,
+			columnCrossSection, 0, 15
+		
+		Del 1
+
+	addx a
+	mulx -1
+
+	NEXT i
+	del 4
+
+	addy moduleLength
+	muly -1
+Next j
+del 4
+
+return
+
+! **************************************************************************
+"TOP_BEAM_LONG":
+
+	building_material beams_bmat, penCutFillFg3, penCutFillBg3, iOverrideStructureCutFill3
+	if beams_bmat_override then material beams_surface
+
+FOR i = 1 to 2
+ADDZ netHeight1
+prism_ 4, topBeamHeight,
+		0, columnCrossSection, 15,
+		0, moduleLength-columnCrossSection, 15,
+		topBeamWidth, moduleLength-columnCrossSection, 15,
+		topBeamWidth, columnCrossSection, 15
+
+		DEL 1
+	
+		addx a
+		mulx -1
+
+		NEXT i
+		del 4
+	
+
+Return
+
+! **************************************************************************
+"TOP_BEAM_SHORT":
+
+	building_material beams_bmat, penCutFillFg3, penCutFillBg3, iOverrideStructureCutFill3
+	if beams_bmat_override then material beams_surface
+
+FOR i = 1 to 2
+ADDZ netHeight1
+prism_ 4, topBeamHeight,
+		columnCrossSection, 0, 15,
+		columnCrossSection, topBeamWidth, 15,
+		A-columnCrossSection, topBeamWidth, 15,
+		A-columnCrossSection, 0, 15
+
+		DEL 1
+	
+		addy moduleLength
+		muly -1
+
+		NEXT i
+		del 4
+	
+
+Return
+
+! **************************************************************************
+"LOW_BEAM_LONG":
+
+	building_material beams_bmat, penCutFillFg3, penCutFillBg3, iOverrideStructureCutFill3
+	if beams_bmat_override then material beams_surface
+
+FOR i = 1 to 2
+ADDZ -finishHeight-lowSlabHeight-lowBeamHeight
+prism_ 4, lowBeamHeight,
+		0, columnCrossSection, 15,
+		0, moduleLength-columnCrossSection, 15,
+		topBeamWidth, moduleLength-columnCrossSection, 15,
+		topBeamWidth, columnCrossSection, 15
+
+		DEL 1
+	
+		addx a
+		mulx -1
+
+		NEXT i
+		del 4
+	
+
+Return
+
+! **************************************************************************
+"LOW_BEAM_SHORT":
+
+	building_material beams_bmat, penCutFillFg3, penCutFillBg3, iOverrideStructureCutFill3
+	if beams_bmat_override then material beams_surface
+
+FOR i = 1 to 2
+ADDZ -finishHeight-lowSlabHeight-lowBeamHeight
+prism_ 4, lowBeamHeight,
+		columnCrossSection, 0, 15,
+		columnCrossSection, topBeamWidth, 15,
+		A-columnCrossSection, topBeamWidth, 15,
+		A-columnCrossSection, 0, 15
+
+		DEL 1
+	
+		addy moduleLength
+		muly -1
+
+		NEXT i
+		del 4
+	
+
+Return
+
+! ************************************************************************** ALTERNATIVE
+"CEILING_JOISTS":
+
+building_material joists_bmat, penCutFillFg4, penCutFillBg4, iOverrideStructureCutFill4
+if joists_bmat_override then material joists_surface
+
+stepY = topRealStep ! if equal count
+
+ADDZ netHeight1+topBeamHeight-topJoistHeight
+ADDY columnCrossSection
+
+! --- joists ---
+FOR i = 1 TO topjoistCount ! if equal count
+    ADDX topBeamWidth          ! від внутрішньої грані TOP_BEAM
+
+    prism_ 4, topJoistHeight,
+        0, 0, 15,
+        A - 2*topBeamWidth, 0, 15,
+        A - 2*topBeamWidth, joistWidth, 15,
+        0, joistWidth, 15
+
+    DEL 1
+
+	ADDY stepY ! if equal count
+NEXT i
+DEL topjoistCount+2
+
+! ! --- additional joist ---
+
+RETURN
+
+! **************************************************************************
+"FLOOR_JOISTS":
+
+building_material joists_bmat, penCutFillFg4, penCutFillBg4, iOverrideStructureCutFill4
+if joists_bmat_override then material joists_surface
+
+stepY = lowRealStep ! if equal count
+
+ADDZ -finishHeight-lowSlabHeight-lowJoistHeight
+ADDY columnCrossSection
+
+! --- joists ---
+FOR i = 1 TO lowjoistCount ! if equal count
+
+    ADDX topBeamWidth          ! від внутрішньої грані TOP_BEAM
+
+    prism_ 4, lowJoistHeight,
+        0, 0, 15,
+        A - 2*topBeamWidth, 0, 15,
+        A - 2*topBeamWidth, joistWidth, 15,
+        0, joistWidth, 15
+
+    DEL 1
+
+	ADDY stepY ! if equal count
+NEXT i
+DEL lowjoistCount+2
+
+! ! --- additional joist ---
+
+RETURN
+
+! **************************************************************************
+"FLAT_FLOOR_SLAB_OPTIONAL":
+
+	building_material slabs_bmat, penCutFillFg, penCutFillBg, iOverrideStructureCutFill
+	if slabs_surface_override then material slabs_surface
+
+ADDZ -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight
+prism_ 13, addlowSlabHeight,
+		0, moduleLength-columnCrossSection, 15,
+		0, columnCrossSection, 15,
+		columnCrossSection, columnCrossSection, 15,
+		columnCrossSection, 0, 15,
+		A-columnCrossSection, 0, 15,
+		A-columnCrossSection, columnCrossSection, 15,
+		A, columnCrossSection, 15,
+		A, moduleLength-0.16, 15,
+		A-columnCrossSection, moduleLength-0.16, 15,
+		A-columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength-columnCrossSection, 15,
+		0, moduleLength-columnCrossSection, 15
+
+		DEL 1
+
+
+Return
+
+! **************************************************************************
+"OPTIONAL_FLOOR_JOISTS":
+
+building_material joists_bmat, penCutFillFg4, penCutFillBg4, iOverrideStructureCutFill4
+if joists_bmat_override then material joists_surface
+
+stepY = lowRealStep ! if equal count
+
+ADDZ -finishHeight-lowSlabHeight-lowBeamHeight
+ADDY columnCrossSection
+
+! --- joists ---
+FOR i = 1 TO lowjoistCount ! if equal count
+
+    ADDX topBeamWidth          ! від внутрішньої грані TOP_BEAM
+
+    prism_ 4, addlowJoistHeight,
+        0, 0, 15,
+        A - 2*topBeamWidth, 0, 15,
+        A - 2*topBeamWidth, joistWidth, 15,
+        0, joistWidth, 15
+
+    DEL 1
+
+	ADDY stepY ! if equal count
+NEXT i
+DEL lowjoistCount+2
+
+! ! --- additional joist ---
+
+RETURN
+
+! **************************************************************************
+"METAL_LEGS":
+
+	building_material metal_leg_bmat, penCutFillFg6, penCutFillBg6, iOverrideStructureCutFill6
+	if metal_leg_bmat_override then material metal_leg_surface
+
+metalLegHeight = overallMetalLegHeight-metalPlateH
+
+FOR j = 1 TO 2
+    FOR i = 1 TO 2
+
+        ! --- base plate ---
+        ADDZ -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight-metalPlateH
+
+        prism_ 4, metalPlateH,
+            0, 0, 15,
+            0, columnCrossSection, 15,
+            columnCrossSection, columnCrossSection, 15,
+            columnCrossSection, 0, 15
+
+        DEL 1
+
+        ! --- centered metal core ---
+        ADDZ -finishHeight-lowSlabHeight-lowBeamHeight-addlowSlabHeight-metalPlateH-metalLegHeight
+        ADDX (columnCrossSection - metalCoreSize) / 2
+        ADDY (columnCrossSection - metalCoreSize) / 2
+
+        prism_ 4, metalLegHeight,
+            0, 0, 15,
+            0, metalCoreSize, 15,
+            metalCoreSize, metalCoreSize, 15,
+            metalCoreSize, 0, 15
+
+        DEL 3
+
+        addx A
+        mulx -1
+
+    NEXT i
+
+    del 4
+    addy moduleLength
+    muly -1
+NEXT j
+
+del 4
+RETURN
+
+! **************************************************************************
+"FINISH":
+
+	building_material finish_bmat, penCutFillFg5, penCutFillBg5, iOverrideStructureCutFill5
+	if finish_override then material finish_surface
+
+ADDZ -finishHeight
+prism_ 13, finishHeight,
+    -offsetOffModule, moduleLength-columnCrossSection, 15,
+    -offsetOffModule, columnCrossSection, 15,
+
+    columnCrossSection, columnCrossSection, 15,
+    columnCrossSection, -offsetOffModule, 15,
+
+    A-columnCrossSection, -offsetOffModule, 15,
+    A-columnCrossSection, columnCrossSection, 15,
+
+    A+offsetOffModule, columnCrossSection, 15,
+    A+offsetOffModule, moduleLength-columnCrossSection, 15,
+
+    A-columnCrossSection, moduleLength-columnCrossSection, 15,
+    A-columnCrossSection, moduleLength+offsetOffModule, 15,
+
+    columnCrossSection, moduleLength+offsetOffModule, 15,
+    columnCrossSection, moduleLength-columnCrossSection, 15,
+
+    -offsetOffModule, moduleLength-columnCrossSection, 15
+
+		DEL 1
+
+Return
+
+! **************************************************************************
+"EXTRA_COLUMNS_LOW_BEAM":
+
+building_material column_bmat, penCutFillFg2, penCutFillBg2, iOverrideStructureCutFill2
+IF column_bmat_override THEN material column_surface
+
+ADDZ -lowSlabHeight - finishHeight
+
+xCol = topBeamWidth / 2 - columnCrossSection / 2
+yCol = moduleLength / 2 - columnCrossSection / 2
+
+FOR i = 1 TO 2
+
+    ADDX xCol
+    ADDY yCol
+
+    prism_ 4, lowSlabHeight + finishHeight + netHeight1,
+        0, 0, 15,
+        0, columnCrossSection, 15,
+        columnCrossSection, columnCrossSection, 15,
+        columnCrossSection, 0, 15
+
+    DEL 2
+
+    ADDX A
+    MULX -1
+
+NEXT i
+
+DEL 5
+RETURN
+
+! **************************************************************************
+"EXTRA_METAL_LEGS":
+
+building_material metal_leg_bmat, penCutFillFg6, penCutFillBg6, iOverrideStructureCutFill6
+IF metal_leg_bmat_override THEN material metal_leg_surface
+
+metalLegHeight = overallMetalLegHeight - metalPlateH
+
+! --- позиція по осі LOW_BEAM_LONG ---
+xCol = topBeamWidth / 2 - columnCrossSection / 2
+yCol = moduleLength / 2 - columnCrossSection / 2
+
+FOR i = 1 TO 2
+
+    ! --- base plate ---
+    ADDZ -finishHeight - lowSlabHeight - lowBeamHeight - addlowSlabHeight - metalPlateH
+    ADDX xCol
+    ADDY yCol
+
+    prism_ 4, metalPlateH,
+        0, 0, 15,
+        0, columnCrossSection, 15,
+        columnCrossSection, columnCrossSection, 15,
+        columnCrossSection, 0, 15
+
+    DEL 3
+
+!     ! --- centered metal core ---
+    ADDZ -finishHeight - lowSlabHeight - lowBeamHeight - addlowSlabHeight - metalPlateH - metalLegHeight
+    ADDX xCol+(columnCrossSection - metalCoreSize) / 2
+    ADDY yCol+(columnCrossSection - metalCoreSize) / 2
+
+    prism_ 4, metalLegHeight,
+        0, 0, 15,
+        0, metalCoreSize, 15,
+        metalCoreSize, metalCoreSize, 15,
+        metalCoreSize, 0, 15
+
+    DEL 3
+
+    ! --- mirror to the other side (as columns) ---
+    ADDX A
+    MULX -1
+
+NEXT i
+
+DEL 4
+RETURN
+
+! **************************************************************************
+"FLAT_FLOOR_SLAB_EXTRA":
+
+building_material slabs_bmat, penCutFillFg, penCutFillBg, iOverrideStructureCutFill
+if slabs_surface_override then material slabs_surface
+
+ADDZ -lowSlabHeight-finishHeight
+
+prism_ 21, lowSlabHeight,
+		0, moduleLength-columnCrossSection, 15,
+		0, moduleLength / 2 + columnCrossSection / 2, 15,
+		columnCrossSection, moduleLength / 2 + columnCrossSection / 2, 15,
+		columnCrossSection, moduleLength / 2 - columnCrossSection / 2, 15,
+		0, moduleLength / 2 - columnCrossSection / 2, 15,
+		0, columnCrossSection, 15,
+		columnCrossSection, columnCrossSection, 15,
+		columnCrossSection, 0, 15,
+		A-columnCrossSection, 0, 15,
+		A-columnCrossSection, columnCrossSection, 15,
+		A, columnCrossSection, 15,
+		A, moduleLength / 2 - columnCrossSection / 2, 15,
+		A-columnCrossSection, moduleLength / 2 - columnCrossSection / 2, 15,
+		A-columnCrossSection, moduleLength / 2 + columnCrossSection / 2, 15,
+		A, moduleLength / 2 + columnCrossSection / 2, 15,
+		A, moduleLength-columnCrossSection, 15,
+		A-columnCrossSection, moduleLength-columnCrossSection, 15,
+		A-columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength, 15,
+		columnCrossSection, moduleLength-columnCrossSection, 15,
+		0, moduleLength-columnCrossSection, 15
+
+		DEL 1
+RETURN
+
+! **************************************************************************
+"FINISH_EXTRA":
+
+building_material finish_bmat, penCutFillFg5, penCutFillBg5, iOverrideStructureCutFill5
+IF finish_override THEN material finish_surface
+
+ADDZ -finishHeight
+
+prism_ 21, finishHeight,
+    -offsetOffModule, moduleLength-columnCrossSection, 15,
+
+    -offsetOffModule, moduleLength/2 + columnCrossSection/2, 15,
+    columnCrossSection, moduleLength/2 + columnCrossSection/2, 15,
+    columnCrossSection, moduleLength/2 - columnCrossSection/2, 15,
+    -offsetOffModule, moduleLength/2 - columnCrossSection/2, 15,
+
+    -offsetOffModule, columnCrossSection, 15,
+    columnCrossSection, columnCrossSection, 15,
+    columnCrossSection, -offsetOffModule, 15,
+    A-columnCrossSection, -offsetOffModule, 15,
+    A-columnCrossSection, columnCrossSection, 15,
+    A+offsetOffModule, columnCrossSection, 15,
+
+    A+offsetOffModule, moduleLength/2 - columnCrossSection/2, 15,
+    A-columnCrossSection, moduleLength/2 - columnCrossSection/2, 15,
+    A-columnCrossSection, moduleLength/2 + columnCrossSection/2, 15,
+    A+offsetOffModule, moduleLength/2 + columnCrossSection/2, 15,
+
+    A+offsetOffModule, moduleLength-columnCrossSection, 15,
+    A-columnCrossSection, moduleLength-columnCrossSection, 15,
+    A-columnCrossSection, moduleLength+offsetOffModule, 15,
+    columnCrossSection, moduleLength+offsetOffModule, 15,
+    columnCrossSection, moduleLength-columnCrossSection, 15,
+    -offsetOffModule, moduleLength-columnCrossSection, 15
+
+DEL 1
+
+RETURN
+
+
+! **************************************************************************
+!	***End of 3D script***
+! **************************************************************************

@@ -1,0 +1,193 @@
+﻿
+! **************************************************************************
+! 	*** Parameter script ***
+! **************************************************************************
+
+	! Pen check
+
+	! Values
+	VALUES "netHeight1" 2.75, 3.0, 3.15, RANGE [2.7,3.5]
+	values{2} "moduleLength", 2.99, "M3", 4.49, "M4.5", 5.99, "M6", 7.49, "M7.5", 8.99, "M9", 10.49, "M10.5", 11.99, "M12"
+	VALUES "overallMetalLegHeight" RANGE [0.2, ]
+	VALUES "finishHeight" RANGE [0.005, 0.4]
+
+
+	! Hide
+
+IF NOT(showMetalLegs) THEN
+	HIDEPARAMETER "overallMetalLegHeight"
+ENDIF
+
+IF NOT(slabs_surface_override) THEN
+	HIDEPARAMETER "slabs_surface"
+ENDIF
+
+IF NOT(column_bmat_override) THEN
+	HIDEPARAMETER "column_surface"
+ENDIF
+
+IF NOT(joists_bmat_override) THEN
+	HIDEPARAMETER "joists_surface"
+ENDIF
+
+IF NOT(finish_override) THEN
+	HIDEPARAMETER "finish_surface"
+ENDIF
+
+IF NOT(metal_leg_bmat_override) THEN
+	HIDEPARAMETER "metal_leg_surface"
+ENDIF
+
+! Keep Cost (EUR) hidden in the standard parameter list.
+! The parameter and its automatic moduleLength-based calculation remain active.
+HIDEPARAMETER "gs_list_cost"
+
+! hide all parameters 
+HIDEPARAMETER ALL
+
+	! Lock
+	LOCK "A"
+	LOCK "B"
+	LOCK "gs_list_cost"
+	LOCK "FM_ObjectWeight"
+
+	! Parameter exchange
+
+! -----------------------------
+! Price & Weight by moduleLength
+! -----------------------------
+
+IF abs(moduleLength - 2.99) < 0.01 THEN
+    parameters gs_list_cost = 3000 
+	parameters FM_ObjectWeight  = 3
+ENDIF
+
+IF abs(moduleLength - 4.49) < 0.01 THEN
+    parameters gs_list_cost = 4500
+    parameters FM_ObjectWeight  = 4.5
+ENDIF
+
+IF abs(moduleLength - 5.99) < 0.01 THEN
+    parameters gs_list_cost = 6000
+    parameters FM_ObjectWeight  = 6
+ENDIF
+
+IF abs(moduleLength - 7.49) < 0.01 THEN
+    parameters gs_list_cost = 7500
+    parameters FM_ObjectWeight  = 7.5
+ENDIF
+
+IF abs(moduleLength - 8.99) < 0.01 THEN
+    parameters gs_list_cost = 9000
+    parameters FM_ObjectWeight  = 9
+ENDIF
+
+IF abs(moduleLength - 10.49) < 0.01 THEN
+    parameters gs_list_cost = 10500
+    parameters FM_ObjectWeight  = 10.5
+ENDIF
+
+IF abs(moduleLength - 11.99) < 0.01 THEN
+    parameters gs_list_cost = 12000
+    parameters FM_ObjectWeight  = 12
+ENDIF
+
+!cut fill code 1
+values{2} "iOverrideStructureCutFill" 	OVERRIDE_NONE, `None`,
+										OVERRIDE_FOREGROUND, `Foreground`,
+										OVERRIDE_BACKGROUND, `Background`,
+										OVERRIDE_BOTH, `Both`
+										
+if iOverrideStructureCutFill = OVERRIDE_NONE | iOverrideStructureCutFill = OVERRIDE_BACKGROUND then
+	lock "penCutFillFg"
+	hideparameter "penCutFillFg"
+endif
+
+if iOverrideStructureCutFill = OVERRIDE_NONE | iOverrideStructureCutFill = OVERRIDE_FOREGROUND then
+	lock "penCutFillBg"
+	hideparameter "penCutFillBg"
+endif
+
+!cut fill code 2
+values{2} "iOverrideStructureCutFill2" 	OVERRIDE_NONE, `None`,
+										OVERRIDE_FOREGROUND, `Foreground`,
+										OVERRIDE_BACKGROUND, `Background`,
+										OVERRIDE_BOTH, `Both`
+										
+if iOverrideStructureCutFill2 = OVERRIDE_NONE | iOverrideStructureCutFill2 = OVERRIDE_BACKGROUND then
+	lock "penCutFillFg2"
+	hideparameter "penCutFillFg2"
+endif
+
+if iOverrideStructureCutFill2 = OVERRIDE_NONE | iOverrideStructureCutFill2 = OVERRIDE_FOREGROUND then
+	lock "penCutFillBg2"
+	hideparameter "penCutFillBg2"
+endif
+
+!cut fill code 3
+values{2} "iOverrideStructureCutFill3" 	OVERRIDE_NONE, `None`,
+										OVERRIDE_FOREGROUND, `Foreground`,
+										OVERRIDE_BACKGROUND, `Background`,
+										OVERRIDE_BOTH, `Both`
+										
+if iOverrideStructureCutFill3 = OVERRIDE_NONE | iOverrideStructureCutFill3 = OVERRIDE_BACKGROUND then
+	lock "penCutFillFg3"
+	hideparameter "penCutFillFg3"
+endif
+
+if iOverrideStructureCutFill3 = OVERRIDE_NONE | iOverrideStructureCutFill3 = OVERRIDE_FOREGROUND then
+	lock "penCutFillBg3"
+	hideparameter "penCutFillBg3"
+endif
+
+!cut fill code 4
+values{2} "iOverrideStructureCutFill4" 	OVERRIDE_NONE, `None`,
+										OVERRIDE_FOREGROUND, `Foreground`,
+										OVERRIDE_BACKGROUND, `Background`,
+										OVERRIDE_BOTH, `Both`
+										
+if iOverrideStructureCutFill4 = OVERRIDE_NONE | iOverrideStructureCutFill4 = OVERRIDE_BACKGROUND then
+	lock "penCutFillFg4"
+	hideparameter "penCutFillFg4"
+endif
+
+if iOverrideStructureCutFill4 = OVERRIDE_NONE | iOverrideStructureCutFill4 = OVERRIDE_FOREGROUND then
+	lock "penCutFillBg4"
+	hideparameter "penCutFillBg4"
+endif
+
+!cut fill code 5
+values{2} "iOverrideStructureCutFill5" 	OVERRIDE_NONE, `None`,
+										OVERRIDE_FOREGROUND, `Foreground`,
+										OVERRIDE_BACKGROUND, `Background`,
+										OVERRIDE_BOTH, `Both`
+										
+if iOverrideStructureCutFill5 = OVERRIDE_NONE | iOverrideStructureCutFill5 = OVERRIDE_BACKGROUND then
+	lock "penCutFillFg5"
+	hideparameter "penCutFillFg5"
+endif
+
+if iOverrideStructureCutFill5 = OVERRIDE_NONE | iOverrideStructureCutFill5 = OVERRIDE_FOREGROUND then
+	lock "penCutFillBg5"
+	hideparameter "penCutFillBg5"
+endif
+
+!cut fill code 6
+values{2} "iOverrideStructureCutFill6" 	OVERRIDE_NONE, `None`,
+										OVERRIDE_FOREGROUND, `Foreground`,
+										OVERRIDE_BACKGROUND, `Background`,
+										OVERRIDE_BOTH, `Both`
+										
+if iOverrideStructureCutFill6 = OVERRIDE_NONE | iOverrideStructureCutFill6 = OVERRIDE_BACKGROUND then
+	lock "penCutFillFg6"
+	hideparameter "penCutFillFg6"
+endif
+
+if iOverrideStructureCutFill6 = OVERRIDE_NONE | iOverrideStructureCutFill6 = OVERRIDE_FOREGROUND then
+	lock "penCutFillBg6"
+	hideparameter "penCutFillBg6"
+endif
+
+! **************************************************************************
+! 	*** End of Parameter script ***
+! **************************************************************************
