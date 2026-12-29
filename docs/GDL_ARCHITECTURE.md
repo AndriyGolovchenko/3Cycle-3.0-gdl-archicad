@@ -4,13 +4,13 @@ Archicad runs five GDL (Geometric Description Language) scripts to draw and conf
 
 ## From a setting to the model
 
-Choosing **M9** on the **Module Type** page sets `moduleLength` to 8.99 m. At that length, the 3D script adds a pair of intermediate columns. The 2D script draws them when column visibility is enabled. Both scripts use the same threshold.
+When you select **M9** or a longer module under **Module Type**, the 3D script adds a pair of intermediate columns. The 2D script draws them when column visibility is enabled.
 
 | Module | M3 | M4.5 | M6 | M7.5 | M9 | M10.5 | M12 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Nominal length (m) | 3 | 4.5 | 6 | 7.5 | 9 | 10.5 | 12 |
 
-The nominal width is 3 m. The width parameter `A` is 2.99 m. The default module is **M6** with a **3.00 m** net height.
+The default module is **M6** with a **3.00 m** net height.
 
 ## Settings and parameters
 
