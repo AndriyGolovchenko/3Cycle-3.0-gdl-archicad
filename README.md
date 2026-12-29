@@ -24,7 +24,7 @@ The GSM contains all 10 interface illustrations and 15 icons. No separate image 
 | 3D Representation and Sections | Building materials, surface overrides and cut fill pens for six component groups |
 | Properties and Description | Nominal weight, serial number, manufacturer, production year and notes |
 
-For example, start with **M6**, set **Net Height** to **3.15 m** and enable **Floor Finish**. Switch to **M9** to see the extra pair of columns in plan and 3D.
+For example, start with **M6**, set **Net Height** to **3.00 m** and enable **Floor Finish**. Switch to **M9** to see the extra pair of columns in plan and 3D.
 
 The object was developed in Archicad 27 and tested in **Archicad 27 and 28**. Compatibility with other versions has not been verified.
 
