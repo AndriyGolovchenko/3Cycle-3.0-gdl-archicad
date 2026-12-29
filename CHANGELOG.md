@@ -2,14 +2,10 @@
 
 ## v1.0.0 — First Stable Release
 
-Initial public stable release of the **3Cycle 3.0 GDL object for Archicad**.
+- Added seven 3Cycle 3.0 timber module types from M3 to M12.
+- Added controls for net height, floor finish, the lower floor assembly and metal legs.
+- Added separate settings for floor plans, 3D views and sections, plus editable module properties.
+- Embedded 10 original interface illustrations and 15 adapted Lucide icons in one Archicad object.
+- Included the editable HSF source, Windows conversion instructions and licence notices.
 
-- Parametric 3Cycle module configurations: M3, M4.5, M6, M7.5, M9, M10.5 and M12.
-- Five-page configuration interface covering module type, settings, 2D, 3D, and properties.
-- One self-contained GSM with 25 embedded UI images, including 15 adapted Lucide icons.
-- Editable source code in Graphisoft HSF format.
-- Hidden `Cost (EUR)` UI field, with its underlying parameter calculations retained.
-- `More About Building System` links to https://3cycle.xyz/en.
-- Step-by-step installation and source-conversion documentation.
-
-**Tested with Archicad 27 and 28.**
+Tested in Archicad 27 and 28. See the [release notes](docs/RELEASE_NOTES.md) for download and installation instructions.

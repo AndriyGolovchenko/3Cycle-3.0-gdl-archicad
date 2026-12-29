@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <libpartdocs>
 	<Copyright>
-		<Author>© Andriy Golovchenko Studios (AGS)</Author>
+		<Author>Andriy Golovchenko (AGStudios)</Author>
 		<License>
 			<Type>CC BY</Type>
 			<Version>4.0</Version>
@@ -11,8 +11,14 @@
 		<![CDATA[M6, M3, M4.5, M7.5, M9, M10.5, M12, 3cycle, module, modular]]>
 	</Keywords>
 	<CommentSection>
-		<![CDATA[Created by: Andriy Golovchenko
-Date Created: Dec 2025
+		<![CDATA[3Cycle 3.0 - GDL Object for Archicad, v1.0.0
+Developed by Andriy Golovchenko (AGStudios), December 2025.
+Commissioned by the Estonian Academy of Arts (EKA).
+
+GDL code under the MIT License. Copyright (c) 2026 Estonian Academy of Arts.
+CC BY 4.0 applies to the original illustrations and preview.
+Adapted Lucide icons retain their ISC and applicable Feather MIT notices.
+https://github.com/AndriyGolovchenko/3Cycle-3.0-gdl-archicad/blob/main/NOTICE.md
 
 https://www.agstudios.archi/
 office@agstudios.archi]]>

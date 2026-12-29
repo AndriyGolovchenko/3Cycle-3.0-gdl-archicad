@@ -1,30 +1,30 @@
-﻿! Embedded GDL UI picture index map (libpartdata.xml -> GDLPict SubIdent)
-! The following numeric references are built into this GSM; no external picture files are required.
-!  1 = UI_M3_180
-!  2 = UI_M4_5_180
-!  3 = UI_M6_180
-!  4 = UI_M7_5_180
-!  5 = UI_M9_180
-!  6 = UI_M10_5_180
-!  7 = UI_M12_180
-!  8 = UI_p2_nonfull_250х140
-!  9 = UI_p2_full_250х140
-! 10 = UI_p2_semifull_250х140
-! 11 = uiTab_Style_hl(1)
-! 12 = uiTab_Dimension_hl(1)
-! 13 = uiTab_2DRepr_hl(1)
-! 14 = uiTab_3DRepr_hl(1)
-! 15 = uiTab_Descriptions_hl(1)
-! 16 = ui_list_detailLevel2D_hl(1)
-! 17 = ui_list_contourPen_hl(1)
-! 18 = ui_list_contLineType_hl(1)
-! 19 = ui_list_fillType_hl(1)
-! 20 = ui_list_fillPen_hl(1)
-! 21 = ui_list_fillBgPen_hl(1)
-! 22 = ui_list_BuildingMaterial_hl(1)
-! 23 = ui_list_SurfaceOverride_hl(1)
-! 24 = ui_list_surface_hl(1)
-! 25 = ui_list_OverrideCutFillPens_hl(1)
+﻿! Embedded UI graphics indexed by GDLPict SubIdent in libpartdata.xml
+! The GSM contains these files. The object preview uses the separate Picture ID 0.
+!  1 = UI_M3_180.png
+!  2 = UI_M4_5_180.png
+!  3 = UI_M6_180.png
+!  4 = UI_M7_5_180.png
+!  5 = UI_M9_180.png
+!  6 = UI_M10_5_180.png
+!  7 = UI_M12_180.png
+!  8 = UI_p2_nonfull_250x140.png
+!  9 = UI_p2_full_250x140.png
+! 10 = UI_p2_semifull_250x140.png
+! 11 = Lucide_11_Tab_Module_Type.svg
+! 12 = Lucide_12_Tab_Module_Settings.svg
+! 13 = Lucide_13_Tab_2D_Representation.svg
+! 14 = Lucide_14_Tab_3D_Representation.svg
+! 15 = Lucide_15_Tab_Properties_and_Description.svg
+! 16 = Lucide_16_2D_visibility_detail.svg
+! 17 = Lucide_17_Contour_pen.svg
+! 18 = Lucide_18_Contour_line_type.svg
+! 19 = Lucide_19_Fill_type_hatch_pattern.svg
+! 20 = Lucide_20_Fill_foreground_pen.svg
+! 21 = Lucide_21_Fill_background_pen.svg
+! 22 = Lucide_22_Building_material.svg
+! 23 = Lucide_23_Surface_override.svg
+! 24 = Lucide_24_Surface.svg
+! 25 = Lucide_25_Override_cut_fill_pens.svg
 
 ! **************************************************************************
 ! 	***Interface script***
@@ -180,11 +180,10 @@ imgY = 0
 imgBottomY = imgY + imgH
 
 ! -------------------------------------------------
-! Image selection by three boolean parameters
-! logic:
-!  - all three true  -> full image
-!  - finish + optLow true, metal false -> semifull
-!  - otherwise -> nonfull
+! The lower assembly and legs determine the image. Floor finish is independent.
+!  8 = no lower assembly
+!  9 = lower assembly with legs
+! 10 = lower assembly without legs
 ! -------------------------------------------------
 imgName = 8
 
@@ -200,25 +199,23 @@ UI_PICT imgName, imgX, imgY, imgW, imgH, 1
 
 ! -------------------------------------------------
 ! LEFT SIDE labels + booleans (to the left of image)
-! positions are defined from the bottom of the image:
-!  - Floor Finish (18 px from bottom)
-!  - Bottom of the module (8 px from bottom)
-!  - Metal Legs (0 px from bottom)
+! Bottom of the module shares the floor finish label as its positioning reference.
+! Metal Legs is available when the lower assembly is enabled.
 ! -------------------------------------------------
 leftLabelX = 15
 leftFieldX = leftLabelX + lblW + 6   ! checkbox placed just right of label
 
-! Floor Finish  (bottom at imgBottomY - 18)
+! Floor Finish
 y_floor_finish = imgBottomY - 60 - textH
 UI_OUTFIELD "Floor Finish", leftLabelX, y_floor_finish, lblW, textH
 UI_infield "showFinish", leftFieldX, y_floor_finish, chkH, chkH
 
-! Bottom of the module (bottom at imgBottomY - 8)
+! Bottom of the module
 y_bottom_module = imgBottomY - 8 - textH
 UI_OUTFIELD "Bottom of the module", leftLabelX, y_floor_finish+textH*1.5, lblW, textH
 UI_infield "showOptLowPart", leftFieldX, y_floor_finish+textH*1.5, chkH, chkH
 
-! Metal Legs (bottom at imgBottomY - 0)
+! Metal Legs
 y_metal_legs = imgBottomY - 15 - textH
 if showOptLowPart then
 	UI_OUTFIELD "Metal Legs", leftLabelX, y_metal_legs, lblW, textH
@@ -226,25 +223,22 @@ if showOptLowPart then
 endif
 ! -------------------------------------------------
 ! RIGHT SIDE labels + numeric infields (to the right of image)
-! positions:
-!  - Net Height  (bottom at imgBottomY - 60)
-!  - Floor Finish Height (bottom at imgBottomY - 18)
-!  - Metal Legs Height (bottom at imgBottomY - 0)   (visible only if showMetalLegs)
+! Each input sits below its label. Metal Legs Height is visible when showMetalLegs is true.
 ! -------------------------------------------------
 rightLabelX = imgX + imgW + gapH
 rightInX    = rightLabelX + rightLblW + 6
 
-! Net Height (bottom at imgBottomY - 60)
+! Net Height
 y_net = imgBottomY - 140 - textH
 UI_OUTFIELD "Net Height", rightLabelX, y_net, rightLblW, textH
 UI_INFIELD "netHeight1", rightLabelX, y_net+textH*1.5, rightInW, textH
 
-! Floor Finish Height (bottom at imgBottomY - 18)
+! Floor Finish Height
 y_finish_h = imgBottomY - 60 - textH
 UI_OUTFIELD "Floor Finish Height", rightLabelX, y_finish_h, rightLblW, textH
 UI_INFIELD "finishHeight", rightLabelX, y_finish_h+textH*1.5, rightInW, textH
 
-! Metal Legs Height (bottom at imgBottomY - 0)  — show only when showMetalLegs = 1
+! Metal Legs Height
 y_metal_h = imgBottomY - 15 - textH
 IF showMetalLegs THEN
     UI_OUTFIELD "Metal Legs Height", rightLabelX, y_metal_h, rightLblW, textH

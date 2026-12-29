@@ -1,140 +1,96 @@
-# Build from Source — HSF ↔ GSM (Windows)
+# Convert between HSF and GSM on Windows
 
-This guide explains how to **download the editable source**, **compile it into a GSM**, and **convert a GSM back to HSF**, using the official Graphisoft tool. No command-line experience is assumed.
+A **GSM** is a single Archicad library part. The [installation guide](INSTALLATION.md) shows how to place the ready-made GSM directly in a project.
 
-## What are GSM and HSF?
+**HSF** stands for **Hierarchical Source Format**. It stores the same object as editable GDL scripts, XML files and images. Use Graphisoft’s **LP_XMLConverter** to turn an HSF folder into a GSM or extract the source from a GSM.
 
-- **GSM** (`.gsm`) is the ready-to-use compiled Archicad library part. Use it if you only want to place and configure the object.
-- **HSF** (*Hierarchical Source Format*) is an editable source folder. In this repository, it is `source/HSF/`, containing `scripts/*.gdl`, XML metadata and parameters, and `images/`.
-- **LP_XMLConverter.exe** is Graphisoft's utility for converting between the two formats. It is installed with Archicad on Windows and is used from PowerShell or Command Prompt.
+## 1. Download the source and open PowerShell
 
-HSF is documented by [Graphisoft](https://gdl.graphisoft.com/tips-and-tricks/hsf-source-format/).
-
-## 1. Download the source code from GitHub
-
-1. Open the repository home page: https://github.com/AndriyGolovchenko/3Cycle-3.0-gdl-archicad
-2. Click the **Code** button, then **Download ZIP**.
-3. In Windows **File Explorer**, find the downloaded ZIP, right-click and choose **Extract All**.
-4. For the examples in this guide, place the extracted repository folder at:
-
-   `C:\3Cycle\3Cycle-3.0-gdl-archicad-main\`
-
-   Your directory should now contain:
-
-   ```text
-   C:\3Cycle\3Cycle-3.0-gdl-archicad-main\
-   ├── README.md
-   ├── docs\
-   └── source\
-       └── HSF\
-           ├── libpartdata.xml
-           ├── paramlist.xml
-           ├── scripts\
-           └── images\
-   ```
-
-**Note:** These paths are only examples. If you extract the repository elsewhere, adjust `$repo` in the commands below. The source folder must be the **HSF folder containing `libpartdata.xml`**, not its parent.
-
-## 2. Open PowerShell
-
-1. Press the **Windows key**, type **PowerShell**, and open **Windows PowerShell** (or **Terminal**, with the PowerShell tab).
-2. A terminal window opens with a prompt such as `PS C:\Users\...>`.
-3. **Paste the commands below into that PowerShell window**, then press **Enter**. Do not paste `New-Item` or other commands directly into the **Win + R** Run dialog.
-4. You do not need to start PowerShell as Administrator for the example folders below.
-
-## 3. Find LP_XMLConverter
-
-For a standard installation of Archicad 27, the executable is typically located here:
-
-`C:\Program Files\Graphisoft\Archicad 27\LP_XMLConverter.exe`
-
-Other Archicad installations may use a different path. **If you use Archicad 28**, replace `Archicad 27` with `Archicad 28` in the example converter paths below. Confirm that the executable exists. This example is independent of any particular user's working directory.
-
-## 4. Compile HSF → GSM
-
-Copy this **entire PowerShell block**:
+1. Open the [GitHub repository](https://github.com/AndriyGolovchenko/3Cycle-3.0-gdl-archicad). Choose **Code → Download ZIP**. For a specific release, use its **Source code (zip)** asset.
+2. In File Explorer, right-click the ZIP and choose **Extract All**. Open the extracted folder containing `README.md`, `source`, `dist` and `tools`.
+3. Click File Explorer’s address bar, type `powershell` and press **Enter**. PowerShell opens in this folder.
+4. Paste the following commands into PowerShell. Press **Enter** to run them.
 
 ```powershell
-# 1) Example locations: change these if you used different folders
-$repo = "C:\3Cycle\3Cycle-3.0-gdl-archicad-main"
-$converter = "C:\Program Files\Graphisoft\Archicad 27\LP_XMLConverter.exe"
-
-# 2) Locate the complete HSF source
-$hsf = Join-Path $repo "source\HSF"
-if (-not (Test-Path -LiteralPath (Join-Path $hsf "libpartdata.xml"))) {
-    throw "HSF source not found: $hsf"
-}
-if (-not (Test-Path -LiteralPath $converter)) {
-    throw "LP_XMLConverter not found: $converter"
-}
-
-# 3) Create the destination folder
-$buildDir = Join-Path $repo "build"
-New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
-$output = Join-Path $buildDir "3Cycle 3.0 - v1.0.0.gsm"
-
-# 4) Compile
-& $converter hsf2libpart $hsf $output
-
-# 5) Verify that the file actually exists
-Write-Host "Exit code:" $LASTEXITCODE
-Write-Host "GSM created:" (Test-Path -LiteralPath $output)
-Write-Host "Output:" $output
+Get-Location
+Test-Path -LiteralPath '.\source\HSF\libpartdata.xml'
 ```
 
-A successful conversion should show **`GSM created: True`** and produce:
+The last line should return `True`. If it returns `False`, open the folder that contains `README.md` and repeat step 3. For example, if you extracted the project to `C:\3Cycle\project`, you can also open **Windows PowerShell** from the Start menu and run `Set-Location -LiteralPath 'C:\3Cycle\project'`.
 
-`C:\3Cycle\3Cycle-3.0-gdl-archicad-main\build\3Cycle 3.0 - v1.0.0.gsm`
+## 2. Build the GSM and package
 
-The return code alone is not sufficient: **check that the GSM file exists**, then open or place it in Archicad and confirm the 2D/3D geometry, parameter settings, five UI pages, and embedded images work.
-
-## 5. Convert GSM → HSF
-
-To inspect or edit a compiled object, download the release GSM first. In this example, copy it to:
-
-`C:\3Cycle\3Cycle 3.0 - v1.0.0.gsm`
-
-Open PowerShell and run:
+With Archicad 27 installed in its default location, run this command from the repository folder.
 
 ```powershell
-$converter = "C:\Program Files\Graphisoft\Archicad 27\LP_XMLConverter.exe"
-$gsm = "C:\3Cycle\3Cycle 3.0 - v1.0.0.gsm"
-$destination = "C:\3Cycle\HSF-extracted"
-
-New-Item -ItemType Directory -Force -Path $destination | Out-Null
-
-if (-not (Test-Path -LiteralPath $gsm)) {
-    throw "GSM file not found: $gsm"
-}
-
-& $converter libpart2hsf $gsm $destination
-
-Write-Host "Exit code:" $LASTEXITCODE
-Get-ChildItem -LiteralPath $destination -Filter "libpartdata.xml" -Recurse -File |
-    Select-Object -ExpandProperty DirectoryName
+.\tools\Build-Release.ps1
 ```
 
-The converter creates a **new subfolder named after the library part** inside `HSF-extracted`. That folder contains `libpartdata.xml`, `scripts/`, `images/`, and other XML files.
+If the converter is installed elsewhere, pass its full path. For example, for a local Archicad 28 build, run the following command.
 
-**Do not try to open or edit the compiled GSM as plain text.** Use the extracted HSF or Archicad's GDL editor.
+```powershell
+.\tools\Build-Release.ps1 -Converter 'C:\Program Files\Graphisoft\Archicad 28\LP_XMLConverter.exe'
+```
 
-## 6. Common issues
+Use the **Archicad 27 converter** for a build intended for both 27 and 28. Test the resulting GSM in each target version.
 
-| Symptom | What to check |
-|---|---|
-| `New-Item` not recognised | You entered a command into **Win + R** rather than a PowerShell terminal |
-| `HSF source not found` | Verify the actual extraction folder and find the directory containing `libpartdata.xml` |
-| Converter not found | Check your Archicad installation folder for `LP_XMLConverter.exe` |
-| `Exit code: 0` but no GSM | Also check `GSM created`; confirm the source HSF path and destination folder |
-| Missing UI images | Compile the **whole** `source/HSF` folder, including `images/`, and test without external image libraries |
-| New build behaves unexpectedly | Compare with the tested release GSM and review changes to parameters, UI image IDs, and metadata |
+The [build script](../tools/Build-Release.ps1) checks the five scripts, XML files, image references and licence files. Each run creates a new timestamped folder under `build` and prints the paths to the outputs.
 
-## 7. Developer notes
+- `package\3Cycle 3.0 - v1.0.0.gsm` is the newly compiled library part.
+- `3Cycle-3.0-Archicad-v1.0.0.zip` contains the GSM, `NOTICE.md`, `LICENSE` and the `LICENSES` folder.
 
-- Keep `scripts/`, `images/`, and the XML metadata together when rebuilding.
-- The module's GUI uses **embedded image indices** recorded in `libpartdata.xml`; arbitrary renumbering may break image references.
-- The 15 adapted Lucide icons are stored as SVG source files and compiled into display-ready image representations by `LP_XMLConverter`.
-- Avoid changing the library part's **MainGUID** without a deliberate migration strategy.
-- After editing any GDL/XML/image resource, rebuild and test in Archicad before treating the file as a new release.
+The script leaves `dist` untouched. To package the existing GSM without recompiling it, run `.\tools\Build-Release.ps1 -UseExistingGsm`.
 
-Official reference: [Graphisoft — How to use LP_XMLConverter](https://gdl.graphisoft.com/tips-and-tricks/how-to-use-the-lp_xmlconverter-tool/).
+The GSM in `dist` is the build tested in Archicad 27 and 28. The HSF source includes updated credits in the object description and revised comments in `ui.gdl`. The executable GDL is unchanged.
+
+## 3. Compile manually with LP_XMLConverter
+
+This is an alternative to step 2. You can use it if PowerShell does not allow local scripts. Paste the entire block into PowerShell from the repository folder. Adjust `$converter` if necessary.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$converter = 'C:\Program Files\Graphisoft\Archicad 27\LP_XMLConverter.exe'
+$hsf = (Resolve-Path -LiteralPath '.\source\HSF').Path
+if (-not (Test-Path -LiteralPath $converter -PathType Leaf)) { throw 'Check the converter path.' }
+if (-not (Test-Path -LiteralPath (Join-Path $hsf 'libpartdata.xml'))) { throw 'Check the HSF folder.' }
+$folder = Join-Path (Get-Location).Path ('build\manual-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+[void][System.IO.Directory]::CreateDirectory($folder)
+$gsm = Join-Path $folder '3Cycle 3.0 - v1.0.0.gsm'
+& $converter hsf2libpart $hsf $gsm
+if ($LASTEXITCODE -ne 0) { throw "Converter exit code: $LASTEXITCODE" }
+if (-not (Test-Path -LiteralPath $gsm -PathType Leaf)) { throw 'No GSM was created. Check the HSF path.' }
+if ((Get-Item -LiteralPath $gsm).Length -eq 0) { throw 'The GSM is empty.' }
+Write-Host "GSM created: $gsm"
+```
+
+The input must be the folder that directly contains `libpartdata.xml`. An exit code of zero alone does not confirm that the converter wrote a file.
+
+## 4. Extract HSF from a GSM
+
+This step is independent of steps 2 and 3. The example reads the GSM in `dist`. To extract a different GSM, change `$gsm` to the full path of that file. Run this block from the repository folder.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$converter = 'C:\Program Files\Graphisoft\Archicad 27\LP_XMLConverter.exe'
+$gsm = (Resolve-Path -LiteralPath '.\dist\3Cycle 3.0 - v1.0.0.gsm').Path
+if (-not (Test-Path -LiteralPath $converter -PathType Leaf)) { throw 'Check the converter path.' }
+$target = Join-Path (Get-Location).Path ('build\extracted-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+[void][System.IO.Directory]::CreateDirectory($target)
+& $converter libpart2hsf $gsm $target
+if ($LASTEXITCODE -ne 0) { throw "Converter exit code: $LASTEXITCODE" }
+$files = @(Get-ChildItem -LiteralPath $target -Recurse -File -Filter 'libpartdata.xml')
+if ($files.Count -ne 1) { throw 'Expected one extracted library part. Check the input GSM.' }
+Write-Host "HSF folder: $($files[0].DirectoryName)"
+```
+
+Open the printed folder. Keep the XML files, `scripts` and `images` together. Edit the [original HSF source](../source/HSF/) to retain the editable SVG artwork. The converter may store compiled graphics in a different format.
+
+## 5. Check the result in Archicad
+
+1. In a fresh project, drag the new GSM into the 2D floor plan. Use only one copy of the object.
+2. Check the illustrations and icons on all five settings pages.
+3. Change M6 to M9 and compare the columns in plan and 3D.
+4. Adjust the net height, floor finish and metal legs. Check the materials and cut fills in a section.
+5. Check the object description and the **More About Building System** link.
+
+[HSF file guide](GDL_ARCHITECTURE.md) · [Graphisoft HSF documentation](https://gdl.graphisoft.com/tips-and-tricks/hsf-source-format/) · [Graphisoft LP_XMLConverter documentation](https://gdl.graphisoft.com/tips-and-tricks/how-to-use-the-lp_xmlconverter-tool/)

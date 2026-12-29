@@ -1,58 +1,53 @@
 # 3Cycle 3.0 — GDL Object for Archicad
 
-**Version:** v1.0.0 · **Release:** First Stable Release · **Tested in:** Archicad 27 and 28
+**v1.0.0 · First Stable Release · Tested in Archicad 27 and 28**
 
-A configurable GDL library object for the [3Cycle 3.0 timber building system](https://3cycle.xyz/en), developed for Graphisoft Archicad.
+<img src="source/HSF/images/Picture_0.png" width="128" align="right" alt="Axonometric view of the 3Cycle M6 timber module">
 
-The object provides seven nominal module lengths (M3, M4.5, M6, M7.5, M9, M10.5, and M12), configurable module settings, and dedicated 2D and 3D representation controls.
+Use this object to model a timber module from the [3Cycle 3.0 building system](https://3cycle.xyz/en) in Archicad. Choose a module length, set the net height, adjust the floor finish and add optional metal legs. The floor plan and 3D model use the same parameters.
 
-## Download and quick installation
+## Download and place the object
 
-**For Archicad users, download the ready-to-use `3Cycle 3.0 - v1.0.0.gsm` from [GitHub Releases](https://github.com/AndriyGolovchenko/3Cycle-3.0-gdl-archicad/releases).** Once the first release is published, the GSM will appear in the release's **Assets** section.
+1. Open the [Archicad package](dist/3Cycle-3.0-Archicad-v1.0.0.zip), click **Download raw file** and extract the ZIP. You can also [download just the GSM](dist/3Cycle%203.0%20-%20v1.0.0.gsm) using the same button.
+2. Drag `3Cycle 3.0 - v1.0.0.gsm` from File Explorer into an Archicad **Floor Plan (2D)** window.
+3. Select the object and open **Object Settings**. Start with **Module Type**, then adjust **Module Settings**.
 
-1. Download the **GSM file** (not the automatically generated “Source code (zip)” archive).
-2. Open an Archicad project and switch to a **Floor Plan (2D) window**.
-3. Drag `3Cycle 3.0 - v1.0.0.gsm` from File Explorer directly into the Floor Plan.
-4. Select the object and open its settings to configure the module.
+The GSM contains all 10 interface illustrations and 15 icons. No separate image library or conversion step is needed. See the [installation guide](docs/INSTALLATION.md) for the Library Manager option.
 
-The GSM contains **10 original 3Cycle interface illustrations and 15 adapted Lucide icons**, all embedded. No additional PNG/SVG folder needs to be loaded to display the object's interface.
+## What you can configure
 
-For a Library Manager-based installation, see [Installation](docs/INSTALLATION.md).
+| Archicad settings page | Controls |
+| --- | --- |
+| Module Type | Seven nominal lengths from M3 to M12, in 1.5 m increments |
+| Module Settings | Net height (2.70–3.50 m), floor finish and thickness, lower floor assembly and metal legs |
+| 2D Representation | Column and boundary visibility, line types, pens and fills |
+| 3D Representation and Sections | Building materials, surface overrides and cut fill pens for six component groups |
+| Properties and Description | Nominal weight, serial number, manufacturer, production year and notes |
 
-## Features
+For example, start with **M6**, set **Net Height** to **3.15 m** and enable **Floor Finish**. Switch to **M9** to see the extra pair of columns in plan and 3D.
 
-- Seven module lengths, from nominal **3 × 3 m** to **3 × 12 m**
-- Parameter-based module height and optional floor-finish and lower-support components
-- Dedicated pages for **Module Type**, **Module Settings**, **2D Representation**, **3D Representation**, and **Properties and Description**
-- Self-contained graphical user interface, with embedded images and icons
-- Editable GDL source in Hierarchical Source Format (HSF)
+The object was developed in Archicad 27 and tested in **Archicad 27 and 28**. Compatibility with other versions has not been verified.
 
-## Source code and development
+## Work with the source
 
-The **`source/HSF/`** directory contains the complete editable HSF representation of the GDL object: scripts, parameter definitions, metadata, and embedded image resources.
+[`source/HSF/`](source/HSF/) contains the editable **Hierarchical Source Format (HSF)** files. Graphisoft’s converter assembles the GDL scripts, XML definitions and images into a single GSM library part.
 
-- [Build from Source: HSF ↔ GSM (Windows/PowerShell)](docs/BUILD_FROM_SOURCE.md)
-- [GDL architecture and file structure](docs/GDL_ARCHITECTURE.md)
-- [Graphisoft GDL Reference Guide](https://gdl.graphisoft.com/reference-guide/)
+- [Download the source and convert between HSF and GSM on Windows](docs/BUILD_FROM_SOURCE.md)
+- [Explore the scripts, dimensions and image references](docs/GDL_ARCHITECTURE.md)
+- [Read the v1.0.0 release notes](docs/RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [Graphisoft GDL Reference Guide](https://gdl.graphisoft.com/reference-guide/)
 
-**To download the source:** open the repository, choose **Code → Download ZIP**, extract the ZIP, and open `source/HSF/`. The source ZIP is intended for development; ordinary users should download the ready-made GSM from Releases.
+## Author and commissioning institution
 
-## Compatibility
+**Andriy Golovchenko** · [AGStudios](https://www.agstudios.archi/) · [office@agstudios.archi](mailto:office@agstudios.archi)
 
-Developed and tested in **Archicad 27 and 28**. Compatibility with other Archicad versions has not yet been verified.
+The **Estonian Academy of Arts (EKA)** commissioned the development of the 3Cycle 3.0 GDL component library.
 
-## Author and institutional acknowledgement
+## Citation and licences
 
-**Author and developer:** Andriy Golovchenko · [AGStudios](https://www.agstudios.archi/)
+For research and teaching, use **Cite this repository** on GitHub or the [citation metadata](CITATION.cff).
 
-The development of the **3Cycle 3.0 GDL component library** was commissioned by the **Estonian Academy of Arts (EKA)**.
+- The GDL code, project-specific HSF definitions and build script use the [MIT License](LICENSE). Copyright (c) 2026 Estonian Academy of Arts.
+- The original illustrations, preview and project documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- The 15 adapted Lucide icons retain the [Lucide ISC and applicable Feather MIT notices](LICENSES/Lucide-LICENSE.txt).
 
-## Licence and third-party assets
-
-The current object's internal metadata identifies **CC BY 4.0**. The final repository-wide licensing arrangement for the GDL source, compiled object, and original illustrations is being reviewed before public publication.
-
-The adapted interface icons are based on [Lucide](https://lucide.dev/) (ISC licence; relevant Feather-derived components retain their MIT notice). Their licence notices are included in `LICENSES/`.
-
-## Contact
-
-[office@agstudios.archi](mailto:office@agstudios.archi) · [agstudios.archi](https://www.agstudios.archi/) · [3cycle.xyz/en](https://3cycle.xyz/en)
+See [credits and licences](NOTICE.md) for an example attribution and the terms for each component inside the GSM.

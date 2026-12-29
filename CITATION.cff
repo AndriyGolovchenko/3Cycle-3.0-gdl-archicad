@@ -1,11 +1,20 @@
 cff-version: 1.2.0
-message: "If you use this software in research or teaching, please cite it."
+message: "If you use this software in research or teaching, please cite it using the metadata below. See NOTICE.md for artwork and documentation credits."
 type: software
 title: "3Cycle 3.0 — GDL Object for Archicad"
 authors:
   - family-names: Golovchenko
     given-names: Andriy
-version: 1.0.0
+version: "1.0.0"
+license: MIT
 repository-code: "https://github.com/AndriyGolovchenko/3Cycle-3.0-gdl-archicad"
 url: "https://3cycle.xyz/en"
-abstract: "Parametric Archicad GDL object for the 3Cycle 3.0 timber building system."
+abstract: >-
+  A parametric GDL object for modelling the 3Cycle 3.0 timber building system
+  in Archicad. The Estonian Academy of Arts (EKA) commissioned its development.
+keywords:
+  - Archicad
+  - GDL
+  - BIM
+  - modular timber construction
+  - 3Cycle

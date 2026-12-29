@@ -1,29 +1,30 @@
-# Installation — 3Cycle 3.0 for Archicad
+# Install 3Cycle 3.0 in Archicad
 
-This guide is for users who want to place the ready-to-use **`3Cycle 3.0 - v1.0.0.gsm`** in an Archicad project. No GDL programming or source conversion is necessary.
+The object has been tested in **Archicad 27 and 28**. To place it, you only need `3Cycle 3.0 - v1.0.0.gsm`.
 
-## Option A — Drag and drop (recommended)
+## Get the file
 
-1. Open the [Releases page](https://github.com/AndriyGolovchenko/3Cycle-3.0-gdl-archicad/releases).
-2. Open **v1.0.0 — First Stable Release** and download **`3Cycle 3.0 - v1.0.0.gsm`** under **Assets**.
-3. Open your project in **Archicad 27 or 28**, then open a **Floor Plan (2D)** window.
-4. In Windows **File Explorer**, locate the downloaded `.gsm` file.
-5. Drag the GSM file onto the Archicad Floor Plan window and place the object.
-6. Select the placed object and open **Object Settings** to adjust its five interface pages.
+- **Archicad package** — Open [3Cycle-3.0-Archicad-v1.0.0.zip](../dist/3Cycle-3.0-Archicad-v1.0.0.zip) and click **Download raw file**. In Windows File Explorer, right-click the ZIP and select **Extract All**. The folder includes the GSM and licence notices.
+- **GSM only** — Open [3Cycle 3.0 - v1.0.0.gsm](../dist/3Cycle%203.0%20-%20v1.0.0.gsm) and click **Download raw file**.
+- **Full repository** — If you chose **Code → Download ZIP**, extract the archive and open `dist` to find the same GSM. The [source guide](BUILD_FROM_SOURCE.md) explains the other files.
 
-This is a standard Graphisoft-supported workflow for GDL objects: https://help.graphisoft.com/AC/25/INT/_AC25_Help/030_Interaction/030_Interaction-101.htm
+## Drag and drop
 
-## Option B — Add to the Embedded Library
+1. Open a project and switch to a **Floor Plan (2D)** window in Archicad.
+2. Drag the extracted `.gsm` file from File Explorer onto the floor plan and place the module.
+3. Select it and open **Object Settings**. Choose **Module Type** to change the length.
+4. Under **Module Settings**, adjust **Net Height** and **Floor Finish**. Enable **Bottom of the module** to reveal **Metal Legs**.
+5. Switch to 3D to inspect the result.
 
-1. Open **File → Libraries and Objects → Library Manager** in Archicad.
-2. Select **Embedded Library** and add/import the downloaded GSM file (menu wording varies slightly by Archicad version).
-3. Confirm/reload the library as requested.
-4. Use the **Object Tool** to select and place the 3Cycle 3.0 object.
+The illustrations and icons are embedded. You can move the GSM without copying the source image folder.
 
-## Which GitHub file should I download?
+## Use Library Manager instead
 
-- **`.gsm` in Release Assets:** the working Archicad object; best for normal use.
-- **`Source code (zip)` / `Code → Download ZIP`:** a repository snapshot for developers; it does **not** replace the instructions above.
-- **`source/HSF/`:** editable GDL source, which requires Graphisoft's `LP_XMLConverter` to compile a new GSM.
+1. Open **File → Libraries and Objects → Library Manager**.
+2. Select **Embedded Library** and use **Add** to select the extracted GSM.
+3. Confirm the changes and reload the libraries if prompted.
+4. Choose the **Object Tool**, search for `3Cycle` in **Object Settings** and place the module.
 
-All **25 UI images** are embedded in the ready-made GSM, so there is no need to add an external image folder. See [Build from source](BUILD_FROM_SOURCE.md) only if you plan to inspect or modify the GDL source.
+If the object appears twice, check whether the project already contains a copy. Use one installation method per project.
+
+[Graphisoft’s drag-and-drop guide](https://help.graphisoft.com/AC/27/INT/_AC27_Help/030_Interaction/030_Interaction-97.htm) · [Credits and licences](../NOTICE.md) · [Project overview](../README.md)
