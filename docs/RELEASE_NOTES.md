@@ -1,6 +1,6 @@
 # 3Cycle 3.0 — First Stable Release (v1.0.0)
 
-This release brings the [3Cycle 3.0 timber building system](https://3cycle.xyz/en) into Archicad as a configurable GDL object. It has been tested in **Archicad 27 and 28**.
+This release brings the [3Cycle 3.0 modular timber building system](https://3cycle.xyz/en) into Archicad as a configurable GDL object. It has been tested in **Archicad 27 and 28**.
 
 ## Install
 
