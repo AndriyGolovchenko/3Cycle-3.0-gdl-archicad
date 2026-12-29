@@ -9,7 +9,6 @@ Choosing **M9** on the **Module Type** page sets `moduleLength` to 8.99 m. At th
 | Module | M3 | M4.5 | M6 | M7.5 | M9 | M10.5 | M12 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Nominal length (m) | 3 | 4.5 | 6 | 7.5 | 9 | 10.5 | 12 |
-| `moduleLength` (m) | 2.99 | 4.49 | 5.99 | 7.49 | 8.99 | 10.49 | 11.99 |
 
 The nominal width is 3 m. The width parameter `A` is 2.99 m. The default module is **M6** with a **3.00 m** net height.
 
