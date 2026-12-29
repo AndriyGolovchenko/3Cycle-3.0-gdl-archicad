@@ -1,8 +1,8 @@
 # 3Cycle 3.0 — GDL Object for Archicad
 
-**v1.0.0 · First Stable Release · Tested in Archicad 27 and 28**
+<img src="source/HSF/images/Picture_0.png" width="96" align="right" alt="Axonometric view of the 3Cycle M6 timber module">
 
-<img src="source/HSF/images/Picture_0.png" width="128" align="right" alt="Axonometric view of the 3Cycle M6 timber module">
+**v1.0.0 · First Stable Release · Tested in Archicad 27 and 28**
 
 Use this object to model a timber module from the [3Cycle 3.0 building system](https://3cycle.xyz/en) in Archicad. Choose a module length, set the net height, adjust the floor finish and add optional metal legs. The floor plan and 3D model use the same parameters.
 
