@@ -26,6 +26,8 @@ With Archicad 27 installed in its default location, run this command from the re
 .\tools\Build-Release.ps1
 ```
 
+If PowerShell reports that running scripts is disabled, go to **step 3** to build the GSM directly. You can leave your Windows security settings unchanged.
+
 If the converter is installed elsewhere, pass its full path. For example, for a local Archicad 28 build, run the following command.
 
 ```powershell
@@ -41,7 +43,9 @@ The [build script](../tools/Build-Release.ps1) checks the five scripts, XML file
 
 The script leaves `dist` untouched. To package the existing GSM without recompiling it, run `.\tools\Build-Release.ps1 -UseExistingGsm`.
 
-The GSM in `dist` is the build tested in Archicad 27 and 28. The HSF source includes updated credits in the object description and revised comments in `ui.gdl`. The executable GDL is unchanged.
+The standalone GSM in `dist` and the GSM inside the release ZIP are identical. This build was tested in Archicad 27 and 28.
+
+The converter may create an extra `_svg_source` folder beside the GSM. The interface icons are embedded in the GSM. The release ZIP omits these duplicate files. The editable SVGs are in [the HSF images folder](../source/HSF/images/).
 
 ## 3. Compile manually with LP_XMLConverter
 

@@ -70,14 +70,27 @@ foreach ($item in $notices) {
     Copy-Item -LiteralPath (Join-Path $root $item) -Destination (Join-Path $package $item)
 }
 
+# LP_XMLConverter may also write an _svg_source folder next to the GSM.
+# Ship only the tested library part and notices, using portable ZIP paths.
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory($package, $zip)
+$files = @($objectName) + $notices
+$archive = [System.IO.Compression.ZipFile]::Open($zip, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    foreach ($name in $files) {
+        $path = Join-Path $package $name
+        [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $path, $name.Replace('\', '/'))
+    }
+} finally {
+    $archive.Dispose()
+}
 Assert-NonEmptyFile $zip
 $archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
 try {
-    $entries = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
-    foreach ($name in (@($objectName) + $notices)) {
-        if ($name.Replace('\', '/') -notin $entries) { throw "Missing ZIP entry: $name" }
+    if ($archive.Entries.Count -ne $files.Count) { throw 'Unexpected ZIP contents.' }
+    foreach ($name in $files) {
+        $entry = $archive.GetEntry($name.Replace('\', '/'))
+        if ($null -eq $entry -or $entry.Length -eq 0) { throw "Missing or empty ZIP entry: $name" }
     }
 } finally {
     $archive.Dispose()
