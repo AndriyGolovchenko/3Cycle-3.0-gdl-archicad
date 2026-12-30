@@ -4,6 +4,8 @@
 
 **v1.0.0 · First Stable Release · Tested in Archicad 27 and 28**
 
+[![Zenodo DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25768052.svg)](https://doi.org/10.5281/zenodo.25768052)
+
 Use this object to model a timber module from the [3Cycle 3.0 building system](https://3cycle.xyz/en) in Archicad. Choose a module length, set the net height, adjust the floor finish and add optional metal legs. The floor plan and 3D model use the same parameters.
 
 ## Download and place the object
@@ -44,7 +46,11 @@ The **Estonian Academy of Arts (EKA)** commissioned the development of the 3Cycl
 
 ## Citation and licences
 
-For research and teaching, use **Cite this repository** on GitHub or the [citation metadata](CITATION.cff).
+If you used **v1.0.0**, cite the archived release on Zenodo.
+
+> Golovchenko, A. (2026). *3Cycle 3.0 — GDL Object for Archicad* (Version 1.0.0) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25768053>
+
+Choose **Cite this repository** on GitHub for APA or BibTeX, or see [CITATION.cff](CITATION.cff). For the project as a whole, use the [DOI for all versions](https://doi.org/10.5281/zenodo.25768052).
 
 - The GDL code, project-specific HSF definitions and build script use the [MIT License](LICENSE). Copyright (c) 2026 Estonian Academy of Arts.
 - The original illustrations, preview and project documentation use [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
